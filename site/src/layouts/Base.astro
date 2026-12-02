@@ -12,6 +12,7 @@ const { title, description, section, css = [], bodyClass = '', hideFooterCta = f
 const fullTitle = title ? `${title} | Sam Harris` : 'Sam Harris | Product designer who builds';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL('/og.png', Astro.site).href;
+const ogAlt = 'Sam Harris, product designer: From the Figma file to the working product.';
 const nav = [
   { href: '/work/', label: 'Work', key: 'work' },
   { href: '/about/', label: 'About', key: 'about' },
@@ -38,8 +39,18 @@ const person = {
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Sam Harris" />
+  <meta property="og:locale" content="en_GB" />
   <meta property="og:image" content={og} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ogAlt} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={og} />
+  <meta name="twitter:image:alt" content={ogAlt} />
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
