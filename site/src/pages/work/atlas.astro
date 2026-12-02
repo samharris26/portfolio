@@ -1,0 +1,217 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Atlas, Kato" description="Atlas, a commercial property data platform Sam Harris helped design from scratch, now trusted by 100+ companies including Savills and CBRE." section="work" css={['case.css', 'case-atlas.css']}>
+<section class="intro">
+  <div class="chips"><span class="chip chip--design">Kato · Atlas</span><span class="chip chip--product">Design and research · 0 to 1</span></div>
+  <h1>“Does anyone have comps for this building?”</h1>
+  <p><b>Comparable evidence meant emailing round the market and waiting days for a guess.</b> Atlas is Kato’s real-time commercial property data platform: transaction data contributed by agents, for agents. I owned the design of the homepage and search, and ran user testing across the whole product.</p>
+</section>
+
+<section class="story" aria-labelledby="why-title">
+  <h2 id="why-title">Why it needed building.</h2>
+  <div class="story__cols">
+    <div>
+      <h3>The problem</h3>
+      <ul>
+        <li><b>Evidence was scattered</b>Agents chased peers by phone and email for deal details, one building at a time.</li>
+        <li><b>Data arrived late</b>Often weeks or months out of date by the time it reached a valuation.</li>
+        <li><b>Nothing was verified</b>No standard way to check deal data across firms, and the same deal was typed into several systems.</li>
+        <li><b>No view of the market</b>No real-time picture of activity or agency performance.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What I designed, and why</h3>
+      <ul>
+        <li><b>Search first, from the homepage</b>Lettings or sales, a property type, a place. Most visits start with one question, so the answer starts on the first screen.</li>
+        <li><b>Search the way agents think</b>By suburb, neighbourhood, address or a drawn polygon, because markets don’t follow postcodes.</li>
+        <li><b>Density without noise</b>Agents scan a lot of deals fast, then drill into one. Simple at the top, advanced filters one step away.</li>
+        <li><b>Different people, different doors</b>Testing showed agency leaders and valuers want different things, which shaped the hierarchy and the entry points.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="case">
+  <div class="stage">
+    <div class="copy">
+      <div class="on"><p class="step-label">1 of 4 · Tokens</p><h2>Atlas’s own accent.</h2><p>Kato’s system with Atlas violet on top, so data products read as one family without looking like the CRM.</p></div>
+      <div><p class="step-label">2 of 4 · Components</p><h2>Then the parts.</h2><p>The lettings and sales toggle, property type tiles, location suggestions and saved searches, each in every state.</p></div>
+      <div><p class="step-label">3 of 4 · Design</p><h2>Then the search.</h2><p>Atlas Find: choose lettings or sales, pick property types, then search by place or draw your own area.</p></div>
+      <div><p class="step-label">4 of 4 · Shipped</p><h2>Then it went live.</h2><p>Engineering built Atlas; I tested it with agents from first concepts to launch. The layer on top is a working rebuild of the search, so you can try it.</p></div>
+      <div><p class="step-label">All together</p><h2>Find comps in Soho.</h2><p>A working rebuild with dummy data. Switch lettings and sales, pick property types, then type “Soho”. Try a street that isn’t there too.</p></div>
+      <div class="rail" aria-hidden="true" style="position:absolute;bottom:0;left:0;right:auto;top:auto"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="scene">
+      <div class="stack" id="stack">
+        <div class="plane tokens surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Tokens · Atlas</span>
+          <div><h4>colour</h4><div class="sw">
+            <div style="background:#8b5cf6"></div><div style="background:#a78bfa"></div><div style="background:#f3e8ff"></div><div style="background:#1f1d47"></div><div style="background:#e5e7eb"></div><div style="background:linear-gradient(120deg,#f5f3ff,#ede9fe,#ddd6fe)"></div>
+          </div><div class="sw"><span>violet-500</span><span>selected</span><span>tint</span><span>navy-900</span><span>border</span><span>welcome</span></div></div>
+          <div class="ty"><h4>type</h4>
+            <p><span style="font:600 17px Inter;color:#111827">Hi Priya, find trusted, real-time CRE transaction data.</span><span>greeting · 17/600</span></p>
+            <p><span style="font:500 13px Inter;color:#111827">Office · Retail · Leisure</span><span>tile · 13/500</span></p>
+            <p><span style="font:500 13px Inter;color:#7c3aed">Advanced property filters (19)</span><span>link · 13/500</span></p>
+          </div>
+          <div><h4>radius</h4><div class="rad"><div><i style="border-radius:6px"></i>6</div><div><i style="border-radius:8px"></i>8</div><div><i style="border-radius:10px"></i>10</div><div><i style="border-radius:99px"></i>full</div></div></div>
+        </div>
+
+        <div class="plane components surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Components · from the design file</span>
+          <h4>lettings / sales</h4>
+          <div class="collage" style="grid-template-columns:1fr 2fr;align-items:center"><img src="/img/atlas/closeup-find-lettings-sales-toggle.webp" alt="" /><img src="/img/atlas/closeup-find-property-type-office-selected.webp" alt="" /></div>
+          <h4>location suggestions · saved searches</h4>
+          <div class="collage" style="grid-template-columns:1fr 1fr"><img src="/img/atlas/closeup-find-search-suggestions.webp" alt="" /><img src="/img/atlas/closeup-find-saved-searches.webp" alt="" /></div>
+          <h4>atlas find card</h4>
+          <div class="collage" style="grid-template-columns:1fr 1fr"><img src="/img/atlas/closeup-home-atlas-find-card.webp" alt="" /></div>
+        </div>
+
+        <div class="plane design surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Figma · Atlas Find / Search</span>
+          <img class="fit" src="/img/atlas/closeup-find-search-panel-office-retail-selected.webp" alt="" />
+        </div>
+
+        <div class="plane build">
+          <span class="plane__tag chip chip--product" aria-hidden="true">Live in Atlas · working rebuild</span>
+          <div class="af" id="af">
+            <span class="af__mark" aria-hidden="true">✦</span>
+            <p class="af__hi">Hi Priya, find trusted, real-time CRE transaction data.</p>
+            <div class="af__toggle" role="group" aria-label="Transaction type"><button type="button" data-mode="Lettings" aria-pressed="true">Lettings</button><button type="button" data-mode="Sales" aria-pressed="false">Sales</button></div>
+            <div class="af__types" role="group" aria-label="Property types" id="types"></div>
+            <p class="af__adv" id="adv">Advanced property filters</p>
+            <div class="af__row">
+              <label class="af__search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="q" placeholder="Search by location or address" autocomplete="off" aria-label="Search by location or address" /></label>
+              <span class="af__draw"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3h10v10H3z"/><circle cx="3" cy="3" r="1.4" fill="#fff"/><circle cx="13" cy="3" r="1.4" fill="#fff"/><circle cx="3" cy="13" r="1.4" fill="#fff"/><circle cx="13" cy="13" r="1.4" fill="#fff"/></svg>Draw search</span>
+              <button type="button" class="af__go" id="go" aria-label="Search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></button>
+              <div class="af__sugg" role="listbox" aria-label="Suggestions">
+                <div class="af__sugg-list" id="sugg"></div>
+                <p class="af__none" id="none"></p>
+              </div>
+            </div>
+            <p class="af__result" id="result" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint step-label">It works. Pick types, then type “Soho”.</p>
+  </div>
+</section>
+
+<section class="insitu" aria-labelledby="insitu-title">
+  <div class="states__head">
+    <h2 id="insitu-title">In the product.</h2>
+    <p>Find is the front door to Atlas: lettings or sales, property types and a place, with saved searches underneath.</p>
+  </div>
+  <figure class="insitu__frame">
+    <div class="insitu__bar"><i></i><i></i><i></i><span>Atlas · Find Transactions</span><span class="chip chip--product">Live in Atlas</span></div>
+    <img src="/img/insitu/atlas.webp" alt="Atlas Find Transactions with Office and Retail selected, Soho in the search and saved searches below" loading="lazy" />
+  </figure>
+</section>
+
+<section class="states" aria-labelledby="steps-title">
+  <div class="states__head">
+    <h2 id="steps-title">The search, step by step.</h2>
+    <p>From the design file. Simple at the top level, with the detail one step away when you want it.</p>
+  </div>
+  <div class="strip" id="strip">
+    <figure><div class="sheet surface-design"><span class="chip chip--design">1 · Start</span><img src="/img/atlas/closeup-find-search-panel.webp" alt="Atlas Find search panel before any choices" loading="lazy" /></div><figcaption><b>One question</b><span>Lettings or sales, a type, a place.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">2 · Types</span><img src="/img/atlas/closeup-find-search-panel-office-retail-selected.webp" alt="Office and Retail selected, with 19 advanced filters applied" loading="lazy" /></div><figcaption><b>Pick types</b><span>Tiles first; the count shows what’s underneath.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">2b · Advanced</span><img src="/img/atlas/closeup-find-advanced-property-filters.webp" alt="Advanced property filters with Office sub-types selected" loading="lazy" /></div><figcaption><b>Go deeper</b><span>Every sub-type, without crowding the first screen.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">3 · Place</span><img src="/img/atlas/closeup-find-search-panel-with-suggestions.webp" alt="Typing Soho shows suburbs, neighbourhoods and addresses" loading="lazy" /></div><figcaption><b>Search like an agent</b><span>Areas and addresses, or draw your own.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">3b · No results</span><img src="/img/atlas/closeup-find-search-no-results.webp" alt="No results found for Zzyzx Road" loading="lazy" /></div><figcaption><b>A clear dead end</b><span>Says what it looked for, so you can fix it.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="states" aria-labelledby="states-title" style="padding-top:0">
+  <div class="states__head">
+    <h2 id="states-title">The homepage, every state.</h2>
+    <p>From the design file. The homepage gets new users publishing and regulars straight back to their searches.</p>
+  </div>
+  <div class="strip" id="strip-2">
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Welcome</span><img src="/img/atlas/closeup-home-welcome-banner.webp" alt="Introducing you to Atlas welcome banner with a video" loading="lazy" /></div><figcaption><b>A first hello</b><span>What Atlas is, with a short video.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Saved searches</span><img src="/img/atlas/closeup-home-saved-searches-tile.webp" alt="My saved searches tile listing five saved searches" loading="lazy" /></div><figcaption><b>Back in one click</b><span>Regulars return to the searches they run every week.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">No saved searches</span><img src="/img/atlas/closeup-home-saved-searches-tile-empty.webp" alt="Empty saved searches with a link to Atlas Find" loading="lazy" /></div><figcaption><b>Empty, with a way in</b><span>Points new users at their first search.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Publishing guide</span><img src="/img/atlas/closeup-home-publishing-guide-open.webp" alt="How to publish transactions to Atlas, by type of agency" loading="lazy" /></div><figcaption><b>Give to get</b><span>How each kind of agency publishes its deals.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Availability</span><img src="/img/atlas/closeup-find-availability-search-panel.webp" alt="The same search for availability: To Let and For Sale" loading="lazy" /></div><figcaption><b>One pattern, twice</b><span>Availability search reuses the same panel.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="outcome" aria-labelledby="out-title">
+  <h2 id="out-title">What changed.</h2>
+  <div class="facts-row">
+    <div><b>100+</b><span>companies trust Atlas, including Savills, Knight Frank, CBRE, JLL, Cushman &amp; Wakefield and Colliers</span></div>
+    <div><b>Hours to seconds</b><span>to produce comparable evidence</span></div>
+    <div><b>Once</b><span>deals are entered once, not typed into several systems</span></div>
+  </div>
+  <p class="note">Launched as a 0 to 1 product. I owned the homepage and search design and ran user testing; the contribution and reporting flows I shaped through critique and testing.</p>
+</section>
+
+<section class="learned" aria-labelledby="learned-title">
+  <h2 id="learned-title">What I learned.</h2>
+  <ol>
+    <li>In 0 to 1, testing isn’t a phase. The earlier you test with real users, the fewer assumptions survive.</li>
+    <li>Critique and testing can shape a product as much as ownership can.</li>
+    <li>Data platforms live or die on trust: verification and provenance matter as much as the data.</li>
+  </ol>
+</section>
+
+<a class="next" href="/work/noa/"><span>Next case</span><b>Noa</b></a>
+
+<script is:inline src="/js/stack.js"></script>
+<script is:inline>
+  // Working rebuild of Atlas Find. Dummy data; sub-type counts are illustrative.
+  (function () {
+    const af = document.getElementById('af');
+    const $ = (id) => document.getElementById(id);
+    const icon = {
+      Office: '<path d="M3 6h10v7H3z"/><path d="M6 6V4h4v2M3 9h10"/>',
+      Industrial: '<path d="M2 14V7l4-3 4 3v7M10 14V9h4v5M2 14h12"/>',
+      Retail: '<path d="M3 4h10v9H3z"/><path d="M6 4v1a2 2 0 004 0V4"/>',
+      Leisure: '<path d="M3 7h8v3a3 3 0 01-3 3H6a3 3 0 01-3-3z"/><path d="M11 8h1.5a1.5 1.5 0 010 3H11M6 3v2M8 3v2"/>',
+      Land: '<path d="M2 12h12M4 14h8M8 4v2M4 6l1 1M12 6l-1 1M5 10a3 3 0 016 0"/>',
+    };
+    const subs = { Office: 6, Industrial: 4, Retail: 13, Leisure: 5, Land: 2 };
+    const on = new Set(['Office', 'Retail']);
+    let mode = 'Lettings';
+    $('types').innerHTML = Object.keys(icon).map((t) => `<button type="button" class="af__type" data-t="${t}" aria-pressed="${on.has(t)}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">${icon[t]}</svg>${t}</button>`).join('');
+    const adv = () => { const n = [...on].reduce((a, t) => a + subs[t], 0); $('adv').textContent = n ? `Advanced property filters (${n})` : 'Advanced property filters'; };
+    const places = {
+      polygons: ['Soho - Suburb', 'Soho Square - Neighbourhood', 'Shoreditch - Suburb', 'Mayfair - Suburb', 'Fitzrovia - Suburb', 'Covent Garden - Neighbourhood'],
+      addresses: ['Soho Square, Westminster, London, W1D 3QG', 'Soho Street, London, W1D 3DL', 'Soho Theatre - Old Compton Street, London, W1D 4TP', 'Mayfair Place, London, W1J 8AJ', 'Shoreditch High Street, London, E1 6JE'],
+    };
+    const poly = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3h10v10H3z"/></svg>';
+    const home = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 14V7l5-4 5 4v7"/></svg>';
+    function suggest() {
+      const q = $('q').value.trim().toLowerCase();
+      af.classList.remove('searched');
+      if (q.length < 2) { af.classList.remove('has-sugg', 'no-match'); return; }
+      const p = places.polygons.filter((x) => x.toLowerCase().includes(q)).slice(0, 3);
+      const a = places.addresses.filter((x) => x.toLowerCase().includes(q)).slice(0, 3);
+      af.classList.add('has-sugg');
+      af.classList.toggle('no-match', !p.length && !a.length);
+      $('none').textContent = `No results found for “${$('q').value.trim()}”`;
+      $('sugg').innerHTML = (p.length ? '<h5>Location Polygons</h5>' + p.map((x) => `<button type="button" data-pick="${x}">${poly}${x}</button>`).join('') : '') +
+        (a.length ? '<h5>Addresses</h5>' + a.map((x) => `<button type="button" data-pick="${x}">${home}${x}</button>`).join('') : '');
+    }
+    function search(place) {
+      af.classList.remove('has-sugg');
+      const types = [...on].join(', ') || 'all property types';
+      $('result').innerHTML = `Searching <b>${place}</b> · ${mode} · ${types}. In Atlas this opens the verified deals on the map.`;
+      af.classList.add('searched');
+    }
+    af.addEventListener('click', (e) => {
+      const m = e.target.closest('[data-mode]');
+      if (m) { mode = m.dataset.mode; af.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b === m))); }
+      const t = e.target.closest('[data-t]');
+      if (t) { const k = t.dataset.t; on.has(k) ? on.delete(k) : on.add(k); t.setAttribute('aria-pressed', String(on.has(k))); adv(); }
+      const pick = e.target.closest('[data-pick]');
+      if (pick) { $('q').value = pick.dataset.pick; search(pick.dataset.pick); }
+    });
+    $('q').addEventListener('input', suggest);
+    $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!af.classList.contains('no-match') && $('q').value.trim()) { const first = af.querySelector('[data-pick]'); search(first ? first.dataset.pick : $('q').value.trim()); } } if (e.key === 'Escape') af.classList.remove('has-sugg'); });
+    $('go').addEventListener('click', () => { const v = $('q').value.trim(); if (v && !af.classList.contains('no-match')) { const first = af.querySelector('[data-pick]'); search(first ? first.dataset.pick : v); } else { $('q').focus(); } });
+    adv();
+  })();
+</script>
+</Base>

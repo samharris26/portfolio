@@ -1,0 +1,3 @@
+
+  :root { --sw: 480px; --sh: 710px; --cols: 5; }
+  .tokens .sw { grid-template-columns: repeat(6, 1fr); }

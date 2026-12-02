@@ -1,0 +1,177 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Kato Intelligence" description="Kato Intelligence: in development, designed and built by Sam Harris to show agents how a building compares with the competition nearby." section="work" css={['case.css', 'case-intelligence.css']}>
+<section class="intro">
+  <div class="chips"><span class="chip chip--design">Kato · Intelligence</span><span class="chip chip--product">In development</span></div>
+  <h1>Where are tenants going instead?</h1>
+  <p><b>Landlords ask their agent this all the time, and agents answer it on gut feel.</b> I designed and built a working version that shows how a building compares with the competition nearby, in a form agents can trust, and pay for. It’s in development now.</p>
+</section>
+
+<section class="story" aria-labelledby="why-title">
+  <h2 id="why-title">Why build it.</h2>
+  <div class="story__cols">
+    <div>
+      <h3>The problem</h3>
+      <ul>
+        <li><b>Landlords keep asking the same question</b>“Where are tenants going instead?” Agents answer it on gut feel, because the product has nothing to show them.</li>
+        <li><b>The data exists, but nobody sees it</b>Kato holds live listings across the market, yet an agent can’t set their building against the competition in one view.</li>
+        <li><b>Intelligence needed a pattern, not a feature</b>Paid insight was about to appear across the product, with no agreed way for it to show up or be locked.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What I designed, and why</h3>
+      <ul>
+        <li><b>One sentence an agent can repeat</b>The summary leads with a line an agent could say on the phone, with chips that back it up.</li>
+        <li><b>A comparison set Kato picks, from listings only</b>After legal review, the set uses listing details alone: same use, within a mile, similar size, live now. No tenant data.</li>
+        <li><b>Three ways to show up</b>Adding to a view agents already have, producing a report, or a new capability. Each one is tested.</li>
+        <li><b>One rule for locked</b>Labels and your own figures stay readable, the market blurs, and one figure is given away free.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="case">
+  <div class="stage">
+    <div class="copy">
+      <div class="on"><p class="step-label">1 of 4 · Tokens</p><h2>A new accent, and a motion budget.</h2><p>Intelligence gets one flat lilac, shared with Market insights, and four small motions, each with a job. All of them stop for reduced motion.</p></div>
+      <div><p class="step-label">2 of 4 · Components</p><h2>Then the parts.</h2><p>A one-sentence summary an agent can repeat, chips that back it up, and metric cards that always set yours against the market.</p></div>
+      <div><p class="step-label">3 of 4 · Design</p><h2>Then the rent ladder.</h2><p>Every building ranked by rent, yours on top, the median dashed through, fit out by shade. No separate table: the ladder is the table.</p></div>
+      <div><p class="step-label">4 of 4 · Build</p><h2>Then a version agents could use.</h2><p>I built it into Kato as a working prototype with AI, on fixture data, so agents could react to the real thing rather than a picture of it.</p></div>
+      <div><p class="step-label">All together</p><h2>Try it locked and unlocked.</h2><p>Unlocked, the bars draw in dearest first. Locked, the labels stay, your own figures stay, the market blurs, and the one moving thing is the way out.</p></div>
+      <div class="rail" aria-hidden="true" style="position:absolute;bottom:0;left:0;right:auto;top:auto"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="scene">
+      <div class="stack" id="stack">
+        <div class="plane tokens surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Tokens · Intelligence</span>
+          <div><h4>colour</h4><div class="sw">
+            <div style="background:#8b46d3"></div><div style="background:#c3a0ea"></div><div style="background:#e9dcf7"></div><div style="background:#d1d5db"></div><div style="background:#1f1d47"></div><div style="background:linear-gradient(120deg,#f5d0fe,#ddd6fe,#fbcfe8)"></div>
+          </div><div class="sw"><span>yours</span><span>fitted</span><span>part fitted</span><span>cat A</span><span>upgrade</span><span>wash</span></div></div>
+          <div class="motion-rows"><h4>motion · React Bits, by hand</h4>
+            <p>Bars draw in<span>dearest first, 45ms apart</span><span class="demo-bar" style="width:60px"></span></p>
+            <p>CountUp<span>the one free figure, 700ms</span><b style="font-weight:600">£3.00</b></p>
+            <p>ShinyText<span>sheen on upgrade, 4.5s</span><span class="upgrade" style="display:inline-flex;position:static;translate:none;padding:4px 10px;font-size:11px;box-shadow:none">Upgrade</span></p>
+            <p>Glows<span>summary wash, 32 / 40 / 48s</span><span></span></p>
+            <p>GradualBlur<span>scroll edge, from the registry</span><span></span></p>
+          </div>
+        </div>
+
+        <div class="plane components surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Components · from the design file</span>
+          <h4>summary · sentence and chips</h4>
+          <div class="collage"><img src="/img/intel/02-summary-banner.webp" alt="" /></div>
+          <h4>metric cards · yours against the market</h4>
+          <div class="collage"><img src="/img/intel/15-intelligence-metric-cards.webp" alt="" /></div>
+          <h4>how the set was picked</h4>
+          <div class="collage"><img src="/img/intel/14-intelligence-how-kato-picked-these.webp" alt="" /></div>
+          <h4>why tenants passed</h4>
+          <div class="collage"><img src="/img/intel/17-intelligence-why-tenants-passed.webp" alt="" /></div>
+        </div>
+
+        <div class="plane design surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Figma · Intelligence / Rent ladder</span>
+          <div class="collage" style="padding:22px"><img src="/img/intel/16-intelligence-rent-ladder.webp" alt="" />
+            <div class="collage" style="grid-template-columns:1fr 1fr"><img src="/img/intel/04-summary-market-comparison.webp" alt="" /><img src="/img/intel/06-summary-time-to-let.webp" alt="" /></div></div>
+        </div>
+
+        <div class="plane build">
+          <span class="plane__tag chip chip--build" aria-hidden="true">Build · prototype made with AI</span>
+          <div class="ix" id="ix">
+            <div class="wash">
+              <i></i><i></i><i></i>
+              <div class="wash__top"><span class="badge-i">Kato Intelligence · Competing buildings</span>
+                <span class="seg" role="group" aria-label="View as"><button type="button" data-v="on" aria-pressed="true">Intelligence</button><button type="button" data-v="locked" aria-pressed="false">Locked</button></span></div>
+              <p class="wash__line"><b id="gap">£3.00</b><span>psf above the median of 7 competing buildings nearby</span></p>
+            </div>
+            <div class="ladder">
+              <div class="lh"><b>Where you sit on rent</b><span>Highest first. Dashed line: median, £29.00 · <button class="replay" id="replay" type="button">Replay</button></span></div>
+              <div class="rowx head"><span>Location</span><span></span><span class="num">Rent psf</span><span class="num">Sq ft</span><span class="num">Wks</span><span>Fit out</span></div>
+              <div id="rows"></div>
+              <div class="legend"><span><i style="background:#8b46d3"></i>Yours</span><span><i style="background:#c3a0ea"></i>Fitted</span><span><i style="background:#e9dcf7"></i>Part fitted</span><span><i style="background:#d1d5db"></i>Cat A</span></div>
+              <button class="upgrade" type="button">Upgrade to Kato Intelligence</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint step-label">It works. Switch to Locked, or replay the ladder.</p>
+  </div>
+</section>
+
+<section class="insitu insitu--narrow" aria-labelledby="insitu-title">
+  <div class="states__head">
+    <h2 id="insitu-title">In the product.</h2>
+    <p>Intelligence sits on the listing summary agents already use: a plain-English headline, the market numbers, then the report and time-to-let cards.</p>
+  </div>
+  <figure class="insitu__frame">
+    <div class="insitu__bar"><i></i><i></i><i></i><span>Kato · listing summary</span><span class="chip chip--product">In development</span></div>
+    <img src="/img/insitu/intelligence.webp" alt="A listing summary page with the Kato Intelligence headline, market numbers, market comparison and time to let" loading="lazy" />
+  </figure>
+</section>
+
+<section class="states" aria-labelledby="states-title">
+  <div class="states__head">
+    <h2 id="states-title">One rule for what’s locked.</h2>
+    <p>From the design file. Every label stays readable, the agent’s own figures stay readable, and only the Intelligence figure is blurred. One figure is given away, so the upsell is something you can already see working.</p>
+  </div>
+  <div class="strip" id="strip">
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Figma · Comparison</span><img src="/img/intel/04-summary-market-comparison.webp" alt="Market comparison: £3.00 psf above the competing buildings, dearest of 8" loading="lazy" /></div><figcaption><b>Produces a report</b><span>Figures an agent can read straight to a landlord.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Figma · Comparison, locked</span><img src="/img/intel/10-summary-market-comparison-LOCKED.webp" alt="The same comparison locked: one free figure, the rest blurred, an upgrade button" loading="lazy" /></div><figcaption><b>The same, locked</b><span>One free figure, then the lock.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Figma · Time to let</span><img src="/img/intel/06-summary-time-to-let.webp" alt="Time to let: 4 weeks more at £32.00 psf" loading="lazy" /></div><figcaption><b>A new capability</b><span>A letting window the product doesn’t have today.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Figma · Time to let, locked</span><img src="/img/intel/11-summary-time-to-let-LOCKED.webp" alt="Time to let locked: names the four things it would tell you, hides all four" loading="lazy" /></div><figcaption><b>Nothing to blur</b><span>So it names what you’d learn instead.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Figma · Share with landlord</span><img src="/img/intel/18-intelligence-landlord-report.webp" alt="The report a landlord receives, with the agent's note" loading="lazy" /></div><figcaption><b>What the landlord gets</b><span>The agent sees the exact report before sending it.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="learned" aria-labelledby="learned-title">
+  <h2 id="learned-title">What I learned.</h2>
+  <ol>
+    <li>Paid insight needs a pattern before a feature: agreeing how it shows up and how it locks came before any single screen.</li>
+    <li>Constraints are design input. Legal review limited the comparison to listing details, and the design was built around that from the start.</li>
+    <li>Locked doesn’t have to mean hidden. Showing the shape of what you’d get makes a stronger case than a padlock.</li>
+    <li>A working version gets better reactions than a picture of one, even on fixture data.</li>
+  </ol>
+</section>
+
+<a class="next" href="/work/notifications/"><span>Next case</span><b>Notifications</b></a>
+
+<script is:inline src="/js/stack.js"></script>
+<script is:inline>
+  // Fixture data from the prototype (every building and figure is invented).
+  (function () {
+    const rows = [
+      ['Yours', 32.0, 4800, 14, 'Cat A', 'you'], ['Within 0.5 miles', 31.5, 5000, 2, 'Cat A'], ['Within 0.5 miles', 30.0, 4650, 22, 'Cat A'],
+      ['Within 1 mile', 29.5, 4600, 18, 'Fitted'], ['Within 1 mile', 29.0, 5400, 7, 'Fitted'], ['Within 0.5 miles', 28.5, 4200, 5, 'Fitted'],
+      ['Within 1 mile', 27.5, 4400, 12, 'Part fitted'], ['Within 0.5 miles', 27.0, 5100, 9, 'Fitted'],
+    ];
+    const MIN = 25, MAX = 32, MED = 29;
+    const colour = (r) => (r[5] ? '#8b46d3' : r[4] === 'Fitted' ? '#c3a0ea' : r[4] === 'Part fitted' ? '#e9dcf7' : '#d1d5db');
+    document.getElementById('rows').innerHTML = rows.map((r, i) => `
+      <div class="rowx ${r[5] ? 'you' : ''}"><span>${r[0]}</span>
+        <span class="track"><span class="bar" style="--i:${i};width:${((r[1] - MIN) / (MAX - MIN)) * 100}%;background:${colour(r)}"></span><span class="median" style="left:${((MED - MIN) / (MAX - MIN)) * 100}%"></span></span>
+        <span class="num">£${r[1].toFixed(2)}</span><span class="num">${r[2].toLocaleString('en-GB')}</span><span class="num">${r[3]}</span>
+        <span class="fo ${r[4] === 'Fitted' ? 'fitted' : ''}">${r[4]}</span></div>`).join('');
+
+    const ix = document.getElementById('ix'), gap = document.getElementById('gap');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    function countUp() { // React Bits' CountUp, by hand: 700ms, ease-out cubic
+      cancelAnimationFrame(raf);
+      if (reduce) { gap.textContent = '£3.00'; return; }
+      const t0 = performance.now();
+      (function step(now) { const p = Math.min(1, (now - t0) / 700); gap.textContent = '£' + (3 * (1 - (1 - p) ** 3)).toFixed(2); if (p < 1) raf = requestAnimationFrame(step); })(t0);
+    }
+    function draw() { ix.classList.remove('drawn'); void ix.offsetWidth; ix.classList.add('drawn'); countUp(); }
+    document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      ix.classList.toggle('locked', b.dataset.v === 'locked');
+      draw();
+    }));
+    document.getElementById('replay').addEventListener('click', draw);
+    // Draw when the build layer arrives, and again when the stack lands flat.
+    document.addEventListener('stack:layer', (e) => { if (e.detail.k === 3) draw(); });
+    document.addEventListener('stack:flat', (e) => { if (e.detail.flat) draw(); });
+  })();
+</script>
+</Base>

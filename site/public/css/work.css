@@ -1,0 +1,12 @@
+.w-head { padding: 10vh 40px 4vh; display: grid; gap: 0; }
+.w-head h1 { font-size: clamp(3.4rem, 1rem + 7vw, 9rem); line-height: 0.88; }
+.w-head p { color: var(--muted); max-width: 36ch; font-size: 18px; }
+.w-group { padding: 10vh 40px 0; }
+.w-group:last-of-type { padding-bottom: 14vh; }
+.w-group .sec-head h2 { font-size: clamp(2rem, 1rem + 2.4vw, 3.4rem); }
+.cards--3 { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+@media (max-width: 900px) { .w-head, .w-group { padding-inline: 20px; } .cards--3 { grid-template-columns: 1fr; } }
+
+/* headings and their notes sit together on the left, not floating mid-page */
+.w-group .sec-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 28px; }
+.w-group .sec-head p { max-width: 60ch; }

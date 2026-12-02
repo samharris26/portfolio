@@ -1,0 +1,263 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Society Billing, Kato" description="How Sam Harris turned Kato society renewals from manual chasing into self-serve billing: 98% of ~700 organisations paid on time." section="work" css={['case.css', 'case-society-billing.css']}>
+<section class="intro">
+  <div class="chips"><span class="chip chip--design">Kato · Society Billing</span><span class="chip chip--build">Live · 2026</span></div>
+  <h1>Renewals that run themselves.</h1>
+  <p><b>Customer Success renewed every society member by hand:</b> seat counts over email, invoices raised manually, reminders until someone paid. I designed self-serve billing so ~700 organisations renew in the product, with the price clear at every step.</p>
+</section>
+
+<section class="story" aria-labelledby="why-title">
+  <h2 id="why-title">Why it needed fixing.</h2>
+  <div class="story__cols">
+    <div>
+      <h3>The problem</h3>
+      <ul>
+        <li><b>Every renewal went through CS</b>Seat counts confirmed over email, invoices raised by hand, then chasing until someone paid.</li>
+        <li><b>Nothing was self-serve</b>No way in the product to add members, buy seats or renew without asking someone.</li>
+        <li><b>It didn’t scale</b>Renewal outreach ran by hand across ~1,500 organisations, every year.</li>
+        <li><b>Joining happened elsewhere</b>People joined societies on each society’s own website, outside Kato.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What I designed, and why</h3>
+      <ul>
+        <li><b>The price, visible at every step</b>Self-serve only works when people are sure they won’t get it wrong, so the total and the per-seat maths never leave the screen.</li>
+        <li><b>Seats can go up, never silently down</b>Dropping below the people already using seats would lock someone out, so the flow stops you and hands you the fix.</li>
+        <li><b>Card or invoice, with a date</b>Societies pay in different ways. Both paths work, and both say exactly when money moves.</li>
+        <li><b>Joining, in the product</b>Join requests moved into Kato, so new members arrive already set up.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="case">
+  <div class="stage">
+    <div class="copy">
+      <div class="on"><p class="step-label">1 of 4 · Tokens</p><h2>The same system, with money in it.</h2><p>Kato’s tokens, plus the states billing needs: renewed, pending, cancelled, overdue. Colour only where it means something.</p></div>
+      <div><p class="step-label">2 of 4 · Components</p><h2>Then the parts.</h2><p>Society cards for every renewal state, a renewal-window banner and the licence toggles agents already know from People.</p></div>
+      <div><p class="step-label">3 of 4 · Design</p><h2>Then the renewal.</h2><p>Three steps: seats, billing, confirmed. You can add seats, you can’t drop below what’s in use, and the total is always on screen.</p></div>
+      <div><p class="step-label">4 of 4 · Build</p><h2>Then a version that works.</h2><p>I built the renewal as a working prototype with AI, so the seat rules and both payment paths could be tested before engineering picked it up.</p></div>
+      <div><p class="step-label">All together</p><h2>Renew West End Agents.</h2><p>A working rebuild with dummy data. 13 people have seats at £150 each. Go below 13 and it stops you: open Manage users and turn someone off to carry on. Then pick card or invoice.</p></div>
+      <div class="rail" aria-hidden="true" style="position:absolute;bottom:0;left:0;right:auto;top:auto"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="scene">
+      <div class="stack" id="stack">
+        <div class="plane tokens surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Tokens · billing states</span>
+          <div><h4>colour</h4><div class="sw">
+            <div style="background:#1f1d47"></div><div style="background:#f43f5e"></div><div style="background:#22c55e"></div><div style="background:#dcfce7"></div><div style="background:#dc2626"></div><div style="background:#fef2f2"></div><div style="background:#f59e0b"></div>
+          </div><div class="sw"><span>navy-900</span><span>rose-500</span><span>green-500</span><span>renewed</span><span>red-600</span><span>error-bg</span><span>unpaid</span></div></div>
+          <div class="ty"><h4>type</h4>
+            <p><span style="font:600 17px Inter;color:#111827">Renew Memberships</span><span>modal-title · 17/600</span></p>
+            <p><span style="font:600 16px Inter;color:#111827">£2,250 <small style="font-weight:400;color:#9ca3af">/year (excl. VAT)</small></span><span>total · 16/600</span></p>
+            <p><span style="font:400 13px Inter;color:#9ca3af">1 April 2027 – 31 March 2028</span><span>meta · 13</span></p>
+          </div>
+          <div><h4>rules</h4><div class="ty">
+            <p><span style="font:400 13px Inter;color:#4b5563">£150 per seat, per year</span><span>price</span></p>
+            <p><span style="font:400 13px Inter;color:#4b5563">Seats can’t go below assigned users</span><span>guard</span></p>
+            <p><span style="font:400 13px Inter;color:#4b5563">Payment or invoice on 1 April</span><span>date</span></p>
+          </div></div>
+        </div>
+
+        <div class="plane components surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Components · from the design file</span>
+          <h4>society card · renewed / pending / cancelled</h4>
+          <div class="collage" style="grid-template-columns:repeat(3,1fr)">
+            <img src="/img/billing/closeup-billing-society-card-renewed.webp" alt="" />
+            <img src="/img/billing/closeup-billing-society-card-pending.webp" alt="" />
+            <img src="/img/billing/closeup-billing-society-card-cancelled.webp" alt="" />
+          </div>
+          <h4>renewal banner</h4>
+          <div class="collage"><img src="/img/billing/closeup-billing-renewal-window-banner.webp" alt="" /></div>
+          <h4>licence toggles</h4>
+          <div class="collage"><img src="/img/billing/closeup-licence-toggles-row.webp" alt="" /></div>
+        </div>
+
+        <div class="plane design surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Figma · Renewal / Step 1, seats</span>
+          <img class="fit" src="/img/billing/closeup-renewal-modal-seats-step.webp" alt="" />
+        </div>
+
+        <div class="plane build">
+          <span class="plane__tag chip chip--build" aria-hidden="true">Build · prototype made with AI</span>
+          <div class="rn" id="rn" data-step="seats" data-seat="match" data-pay="card">
+            <div class="rn__head"><b>Renew Memberships</b><span class="rn__dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><span class="rn__x" aria-hidden="true">×</span></div>
+
+            <div class="rn__view v-seats">
+              <div class="rn__body">
+                <div class="rn__info"><b>Review and adjust your society seats</b>You can add seats, but not go below current usage. To lower seats, set users to expire on 31 March 2027 first.</div>
+                <div class="rn__card">
+                  <div class="rn__soc"><span><i>✓</i>West End Agents</span><button type="button" class="btn-s" data-open>Manage users</button></div>
+                  <div class="rn__seats">
+                    <div><b>Select your seats for the next billing cycle</b><small>1 April 2027 – 31 March 2028</small></div>
+                    <div class="rn__ctl">
+                      <div class="step"><button type="button" data-d="-1" aria-label="Remove a seat">−</button><output id="seats" aria-live="polite">13</output><button type="button" data-d="1" aria-label="Add a seat">+</button></div>
+                      <p class="rn__hint" id="hint">Seats match assigned users</p>
+                    </div>
+                  </div>
+                  <p class="rn__err">Your seat count is less than the number of assigned users. Set <span id="short">3</span> user(s) to expire on 31 March 2027 to continue. <button type="button" data-open>Manage users</button></p>
+                  <div class="rn__total"><b>Total</b><span><b class="total">£1,950</b> <small>/year (excl. VAT)</small></span></div>
+                </div>
+              </div>
+              <div class="rn__foot"><button type="button" class="ghost" data-reset>Cancel</button><button type="button" class="go" id="to-billing">Continue to billing</button></div>
+            </div>
+
+            <div class="rn__view v-billing">
+              <div class="rn__body">
+                <div class="bill"><h4>Confirm billing details <span class="btn-s btn-s--static">Edit billing information</span></h4>
+                  <span class="k">Billable name</span><span class="k">Billable address</span><span class="v">Growth Agency</span><span class="v empty">Not set</span></div>
+                <div class="rn__card">
+                  <div class="rn__soc"><span>West End Agents</span><span class="btn-s btn-s--static">Edit society information</span></div>
+                  <div class="kv"><span class="k">PO number</span><span class="k">Billable contact</span><span class="v empty">No PO number</span><span class="v">Grace Holt</span></div>
+                  <div class="pay">
+                    <div class="cardbox"><div><b>Card details</b>Visa ending in 4242 (expires 08/2028)</div><span class="muted">Change card</span></div>
+                    <div class="radios" role="radiogroup" aria-label="Payment method">
+                      <label><input type="radio" name="pay" value="card" checked /> Pay by card</label>
+                      <label><input type="radio" name="pay" value="invoice" /> Pay by invoice</label>
+                    </div>
+                  </div>
+                  <div class="rn__total"><b>Total<small id="maths">13 × £150.00/seat</small></b><span><b class="total">£1,950</b> <small>/year (excl. VAT)</small></span></div>
+                </div>
+                <p class="note-date" id="date-note">Your payment will be taken on <b>1 April 2027</b>.</p>
+              </div>
+              <div class="rn__foot"><button type="button" class="ghost" id="back">Back</button><button type="button" class="go" id="confirm">Confirm renewal</button></div>
+            </div>
+
+            <div class="rn__view v-done" role="status"><span class="rn__tick" aria-hidden="true">✓</span><b>Renewal confirmed</b><p>Your membership has been successfully renewed.</p><p><b style="font-size:13px;color:#6b7280" id="done-date">Your payment will be taken on 1 April 2027.</b></p><button type="button" data-reset>Done</button></div>
+
+            <aside class="drawer" aria-label="Manage assigned users">
+              <div class="drawer__head"><b>Manage assigned users</b><span class="muted">West End Agents</span></div>
+              <div class="tally"><p><span><b id="kept">13</b>members</span><span><b id="paid">13</b>billable seats</span></p><p class="msg" id="tally-msg">Seats cover everyone you’re keeping</p></div>
+              <ul class="people" id="people"></ul>
+              <div class="drawer__foot"><button type="button" id="drawer-done">Done</button></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint step-label">It works. Drop below 13 seats, fix it in Manage users, then renew.</p>
+  </div>
+</section>
+
+<section class="insitu" aria-labelledby="insitu-title">
+  <div class="states__head">
+    <h2 id="insitu-title">In the product.</h2>
+    <p>The renewal opens as a modal over the billing page, so the seats and invoices it changes stay in view behind it.</p>
+  </div>
+  <figure class="insitu__frame">
+    <div class="insitu__bar"><i></i><i></i><i></i><span>Kato · Society Billing</span><span class="chip chip--product">Live in Kato</span></div>
+    <img src="/img/insitu/society-billing.webp" alt="The Renew Memberships modal on the billing step, open over the Society Billing page" loading="lazy" />
+  </figure>
+</section>
+
+<section class="states" aria-labelledby="steps-title">
+  <div class="states__head">
+    <h2 id="steps-title">The renewal, step by step.</h2>
+    <p>From the design file. Three steps in one modal, plus the drawer that gets you out of the one dead end.</p>
+  </div>
+  <div class="strip" id="strip">
+    <figure><div class="sheet surface-design"><span class="chip chip--design">1 · Seats</span><img src="/img/billing/closeup-renewal-modal-seats-step.webp" alt="Step 1: choose seats for the next billing cycle, total £1,950" loading="lazy" /></div><figcaption><b>Choose seats</b><span>Next year’s seats, priced as you change them.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">1b · Manage users</span><img src="/img/billing/closeup-renewal-manage-users-unassign-needed.webp" alt="Manage assigned users drawer: 13 members, 10 billable seats, unassign 3 users to continue" loading="lazy" /></div><figcaption><b>Fix it in place</b><span>Too few seats? Choose who to keep without leaving the renewal.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">2 · Billing, card</span><img src="/img/billing/closeup-renewal-modal-billing-step-card.webp" alt="Step 2: confirm billing details, pay by card, payment date 1 April 2027" loading="lazy" /></div><figcaption><b>Confirm billing</b><span>Who’s paying, how, and the maths behind the total.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">2b · Edit details</span><img src="/img/billing/closeup-renewal-edit-billing-information.webp" alt="Editing billing information inline in the renewal" loading="lazy" /></div><figcaption><b>Edit inline</b><span>PO numbers and contacts change in place, not on a new screen.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">3 · Confirmed</span><img src="/img/billing/closeup-renewal-modal-success.webp" alt="Renewal confirmed, payment will be taken on 1 April 2027" loading="lazy" /></div><figcaption><b>Done, with a date</b><span>No guessing about when money leaves.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="states" aria-labelledby="states-title" style="padding-top:0">
+  <div class="states__head">
+    <h2 id="states-title">Every state, designed.</h2>
+    <p>Self-serve only works when people are sure they won’t get it wrong, so each state says exactly what will happen, and when.</p>
+  </div>
+  <div class="strip" id="strip-2">
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Seats increased</span><img src="/img/billing/closeup-renewal-society-seat-card-increased.webp" alt="Seat card at 15 seats: 2 seats available for 27/28, total £2,250" loading="lazy" /></div><figcaption><b>Room to grow</b><span>Add seats freely; it shows how many are spare.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Below assigned</span><img src="/img/billing/closeup-renewal-society-seat-card-below-assigned.webp" alt="Seat card at 10 seats with an error: 3 fewer seats than assigned users" loading="lazy" /></div><figcaption><b>A guard rail</b><span>Can’t drop below what’s in use, with the fix one click away.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Pay by invoice</span><img src="/img/billing/closeup-renewal-modal-billing-step-invoice.webp" alt="Billing step with Pay by invoice selected and the invoice date" loading="lazy" /></div><figcaption><b>Card or invoice</b><span>Both paths, each with its own date.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Renewed</span><img src="/img/billing/closeup-billing-society-card-renewed.webp" alt="Society card marked Renewed, with Edit renewal" loading="lazy" /></div><figcaption><b>Renewed</b><span>Still editable until the cycle starts.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Cancelled</span><img src="/img/billing/closeup-billing-society-card-cancelled.webp" alt="Society card marked Cancelled with a Renew button" loading="lazy" /></div><figcaption><b>Changed your mind?</b><span>A cancelled renewal restarts from the card.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="outcome" aria-labelledby="out-title">
+  <h2 id="out-title">What changed.</h2>
+  <div class="facts-row facts-row--4">
+    <div><b>98%</b><span>of ~700 organisations paid on time</span></div>
+    <div><b>~£1m</b><span>in transactions through the platform</span></div>
+    <div><b>90%</b><span>paid by card, automatically, on the renewal date</span></div>
+    <div><b>7</b><span>organisations needed chasing, down from countless hours</span></div>
+  </div>
+</section>
+
+<section class="learned" aria-labelledby="learned-title">
+  <h2 id="learned-title">What I learned.</h2>
+  <ol>
+    <li>Complex systems don’t need complex interfaces. Clear states and actions are everything.</li>
+    <li>Self-serve only works when people feel sure they won’t make a mistake.</li>
+    <li>Removing an internal dependency is often the highest-leverage product work.</li>
+  </ol>
+</section>
+
+<a class="next" href="/work/intelligence/"><span>Next case</span><b>Kato Intelligence</b></a>
+
+<script is:inline src="/js/stack.js"></script>
+<script is:inline>
+  // The working renewal. Dummy data: 13 people hold seats in West End Agents; £150 per seat per year.
+  (function () {
+    const PRICE = 150, rn = document.getElementById('rn');
+    const names = ['Ruth Vaughan', 'Colin Marsh', 'Elena Brooks', 'Amir Hussain', 'Beth Lowe', 'Carl Nash', 'Dina Ortiz', 'Ed Arrowsmith', 'Fay Gibbs', 'Gus Hardy', 'Hana Ito', 'Ivan Jones', 'Kate Ellis'];
+    const keep = names.map(() => true);
+    const $ = (id) => document.getElementById(id);
+    let seats = 13, shown = seats * PRICE, raf = 0;
+    const assigned = () => keep.filter(Boolean).length;
+    const fmt = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function tweenTotal(to) {
+      cancelAnimationFrame(raf);
+      const els = rn.querySelectorAll('.total');
+      if (reduce) { shown = to; els.forEach((e) => (e.textContent = fmt(to))); return; }
+      const from = shown, t0 = performance.now();
+      (function step(now) { const p = Math.min(1, (now - t0) / 350); shown = from + (to - from) * (1 - (1 - p) ** 3); els.forEach((e) => (e.textContent = fmt(shown))); if (p < 1) raf = requestAnimationFrame(step); })(t0);
+    }
+    function render() {
+      const a = assigned(), diff = seats - a;
+      $('seats').textContent = seats;
+      rn.dataset.seat = diff < 0 ? 'under' : diff > 0 ? 'over' : 'match';
+      $('hint').textContent = diff < 0 ? `${-diff} fewer seat${diff === -1 ? '' : 's'} than assigned users` : diff > 0 ? `${diff} seat${diff === 1 ? '' : 's'} available for 27/28` : 'Seats match assigned users';
+      $('short').textContent = -diff;
+      $('to-billing').disabled = diff < 0;
+      $('maths').textContent = `${seats} × £150.00/seat`;
+      $('kept').textContent = a; $('paid').textContent = seats;
+      const over = a - seats;
+      rn.classList.toggle('fits', over <= 0);
+      $('tally-msg').textContent = over > 0 ? `Unassign ${over} user${over === 1 ? '' : 's'} to continue with renewal` : 'Seats cover everyone you’re keeping';
+      $('drawer-done').disabled = over > 0;
+      tweenTotal(seats * PRICE);
+    }
+    function people() {
+      $('people').innerHTML = names.map((n, i) => `<li class="${keep[i] ? '' : 'off'}"><button type="button" class="tog" data-k="${i}" aria-pressed="${keep[i]}" aria-label="Keep ${n}"></button><span>${n}</span></li>`).join('');
+    }
+    function go(step) {
+      rn.dataset.step = step;
+      rn.querySelectorAll('.rn__dots i').forEach((d, i) => d.classList.toggle('on', i <= ['seats', 'billing', 'done'].indexOf(step)));
+    }
+    function payNote() {
+      const inv = rn.dataset.pay === 'invoice';
+      $('date-note').innerHTML = inv ? 'Your invoice will be sent on <b>1 April 2027</b>.' : 'Your payment will be taken on <b>1 April 2027</b>.';
+      $('done-date').textContent = inv ? 'Your invoice will be sent on 1 April 2027.' : 'Your payment will be taken on 1 April 2027.';
+    }
+    function reset() { seats = 13; keep.fill(true); people(); rn.classList.remove('drawer-open'); rn.dataset.pay = 'card'; rn.querySelector('input[value=card]').checked = true; payNote(); go('seats'); render(); }
+    rn.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => { seats = Math.max(1, Math.min(40, seats + +b.dataset.d)); render(); }));
+    rn.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => rn.classList.add('drawer-open')));
+    $('drawer-done').addEventListener('click', () => rn.classList.remove('drawer-open'));
+    $('people').addEventListener('click', (e) => { const t = e.target.closest('[data-k]'); if (!t) return; keep[+t.dataset.k] = !keep[+t.dataset.k]; people(); render(); });
+    $('to-billing').addEventListener('click', () => go('billing'));
+    $('back').addEventListener('click', () => go('seats'));
+    $('confirm').addEventListener('click', () => go('done'));
+    rn.querySelectorAll('input[name=pay]').forEach((r) => r.addEventListener('change', () => { rn.dataset.pay = r.value; payNote(); }));
+    rn.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', reset));
+    people(); render();
+  })();
+</script>
+</Base>

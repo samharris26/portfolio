@@ -1,0 +1,10 @@
+---
+// The three materials as chips: Design (canvas), Build (live), Product (ink outline).
+import type { Role } from '../data/work';
+interface Props { roles: Role[]; small?: boolean }
+const { roles, small = false } = Astro.props;
+const label = { design: 'Design', build: 'Build', product: 'Product' } as const;
+---
+<span class:list={['roles', { 'roles--sm': small }]}>
+  {roles.map((r) => <span class={`chip chip--${r === 'design' ? 'design' : r === 'build' ? 'build' : 'product'}`}>{label[r]}</span>)}
+</span>

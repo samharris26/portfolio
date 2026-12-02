@@ -1,0 +1,57 @@
+
+  
+  body { font-size: 17px; line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; }
+  a { color: inherit; }
+
+  .contact-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; padding: 10vh 40px 10vh; align-items: start; }
+  h1 { font-size: clamp(3.4rem, 1rem + 7vw, 9.5rem); line-height: 0.88; }
+  .lede { margin-top: 28px; font-size: 21px; line-height: 1.4; max-width: 34ch; }
+  .ways { list-style: none; padding: 0; margin-top: 44px; border-top: 1px solid var(--line); }
+  .ways li { display: grid; grid-template-columns: 7.5rem 1fr auto; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .ways .k { font: 500 12px var(--f-mono); color: var(--muted); }
+  .ways a { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; background: linear-gradient(var(--ink) 0 0) left bottom / 0 1.5px no-repeat; transition: background-size .35s; justify-self: start; }
+  .ways a:hover, .ways a:focus-visible { background-size: 100% 1.5px; }
+  .ways .arrow { font-family: var(--f-mono); color: var(--muted); transition: translate .25s; }
+  .ways li:hover .arrow { translate: 4px 0; color: var(--ink); }
+  .status { margin-top: 28px; display: inline-flex; }
+
+  /* the form: design frame → working build */
+  .card { border-radius: 18px; padding: 22px 26px 30px; box-shadow: 0 0 0 1px var(--line); transition: background-color .5s, box-shadow .5s, color .5s; position: relative; }
+  .card .chip { transition: opacity .3s; }
+  .card__chips { position: relative; height: 26px; }
+  .card__chips .chip { position: absolute; left: 0; top: 0; }
+  .card .chip--build { opacity: 0; background: var(--build-2); }
+  .card.is-live .chip--design { opacity: 0; } .card.is-live .chip--build { opacity: 1; }
+  .card h2 { font: 700 34px/1 var(--f-sans); letter-spacing: -0.04em; margin: 34px 0 6px; }
+  .card .hint { color: var(--muted); transition: color .5s; }
+  .card.is-live .hint { color: var(--build-muted); }
+
+  .field { position: relative; margin-top: 30px; }
+  .field label { display: block; font: 500 12px var(--f-mono); color: var(--muted); margin-bottom: 6px; transition: color .5s; }
+  .card.is-live .field label { color: var(--build-muted); }
+  .field input, .field textarea {
+    width: 100%; border: 0; border-bottom: 1.5px solid var(--ink); background: transparent; color: inherit;
+    font: 400 19px/1.4 var(--f-sans); padding: 6px 0 10px; outline: none; resize: vertical; border-radius: 0; transition: border-color .3s;
+  }
+  .card.is-live .field input, .card.is-live .field textarea { border-bottom-color: #3a3a42; }
+  .field input:focus, .field textarea:focus { border-bottom-color: var(--live) !important; }
+  .field input:focus-visible, .field textarea:focus-visible { box-shadow: 0 2px 0 var(--live); }
+  /* violet design annotations, only while it's still a frame */
+  .note { position: absolute; right: 0; top: 0; font: 500 11px var(--f-mono); color: var(--violet); transition: opacity .3s; }
+  .redline { position: absolute; left: -12px; top: 22px; bottom: 0; width: 1px; background: var(--violet); opacity: .6; transition: opacity .3s; }
+  .redline::before, .redline::after { content: ''; position: absolute; left: -3px; width: 7px; height: 1px; background: var(--violet); }
+  .redline::before { top: 0; } .redline::after { bottom: 0; }
+  .card.is-live .note, .card.is-live .redline { opacity: 0; }
+
+  .send { margin-top: 34px; display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; font: 600 16px var(--f-sans); padding: 14px 22px; border-radius: 99px; background: var(--ink); color: var(--page); transition: background-color .4s, color .4s, translate .2s; }
+  .send:hover { translate: 0 -2px; }
+  .card.is-live .send { background: var(--build-ink); color: var(--build); }
+  .send::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--violet); transition: background-color .4s; }
+  .card.is-live .send::before { background: var(--live); }
+  .sent { display: none; margin-top: 40px; }
+  .sent b { display: block; font: 700 30px/1.05 var(--f-sans); letter-spacing: -0.035em; color: var(--build-ink); }
+  .sent p { color: var(--build-muted); margin-top: 8px; }
+  .card.is-sent form { display: none; } .card.is-sent .sent { display: block; }
+
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .card, .card * { transition: none !important; } }

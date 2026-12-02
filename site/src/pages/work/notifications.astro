@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Notifications, Kato" description="How Sam Harris scoped, designed and built Kato’s notification centre with AI: invites, messages, mentions and stale listings in one panel." section="work" css={['panel.css', 'case.css', 'case-notifications.css']}>
+<section class="intro">
+  <div class="chips"><span class="chip chip--design">Kato · Notifications</span><span class="chip chip--build">Live since Oct 2026</span><span class="chip chip--product">PM, design and build</span></div>
+  <h1>40 unread emails. One stale listing nobody saw.</h1>
+  <p><b>Agents had no single place to see what needed doing.</b> Invites, messages, mentions and listings going stale all arrived by email, or not at all. It was the first project where I owned all three sides: deciding what to build, designing it, and building the working version.</p>
+</section>
+
+<section class="story" aria-labelledby="why-title">
+  <h2 id="why-title">Why it needed fixing.</h2>
+  <div class="story__cols">
+    <div>
+      <h3>The problem</h3>
+      <ul>
+        <li><b>No notification centre</b>Updates relied on email and on agents checking every page themselves.</li>
+        <li><b>Listings went stale silently</b>They needed action, but nothing in the product said so.</li>
+        <li><b>Invites, messages and @mentions</b>had no in-app signal at all.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What I decided, and why</h3>
+      <ul>
+        <li><b>A tight MVP that ships</b>A bell, a panel, unread states and a click-through to the right record. Push, preferences and a full page waited, so one complete notification could go out end to end.</li>
+        <li><b>One type at a time, behind flags</b>Each notification type has its own feature flag, so types went live gradually, to chosen organisations first.</li>
+        <li><b>Placement tested in the product</b>The app had no top bar, so I built both positions behind a toggle and compared them for real. The bell settled in the left navigation.</li>
+        <li><b>Read is not the same as done</b>A notification only clears once it’s actioned or dismissed, so the panel stays honest about what’s left.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="case">
+  <div class="stage">
+    <div class="copy">
+      <div class="on"><p class="step-label">1 of 4 · Tokens</p><h2>It starts with the system.</h2><p>Kato’s tokens: colour, type, spacing and radius. Design and engineering use the same ones.</p></div>
+      <div><p class="step-label">2 of 4 · Components</p><h2>Then the parts.</h2><p>Tabs, the unread dot, buttons, icons and status badges, each drawn in every state it can be in.</p></div>
+      <div><p class="step-label">3 of 4 · Design</p><h2>Then the panel.</h2><p>Assembled in Figma around real moments: an invite, a message, a listing that’s gone stale.</p></div>
+      <div><p class="step-label">4 of 4 · Build</p><h2>Then a version that works.</h2><p>I built the prototype in code with Claude, on those same components. Engineering refined it and it went live in October 2026.</p></div>
+      <div><p class="step-label">All together</p><h2>One panel. Try it.</h2><p>A working rebuild with dummy data. Act on a row or dismiss it and it moves to History. Clear the lot and you’re all caught up.</p></div>
+      <div class="rail" aria-hidden="true" style="position:absolute;bottom:0;left:0;right:auto;top:auto"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="scene">
+      <div class="stack" id="stack">
+        <div class="plane tokens surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Tokens · the design system</span>
+          <div><h4>colour</h4><div class="sw">
+            <div style="background:#1f1d47"></div><div style="background:#111827"></div><div style="background:#6b7280"></div><div style="background:#f43f5e"></div><div style="background:#d97706"></div><div style="background:#dcfce7"></div>
+          </div><div class="sw"><span>navy-900</span><span>grey-900</span><span>grey-500</span><span>rose-500</span><span>amber-600</span><span>green-100</span></div></div>
+          <div class="ty"><h4>type</h4>
+            <p><span style="font:600 16px Inter;color:#111827">Notifications</span><span>title · 16/600</span></p>
+            <p><span style="font:600 14px Inter;color:#111827">Maya Ellison wants to collaborate</span><span>row-title · 14/600</span></p>
+            <p><span style="font:400 14px Inter;color:#4b5563">Theo sent you a message</span><span>body · 14/20</span></p>
+            <p><span style="font:400 12px Inter;color:#9ca3af">18m ago</span><span>meta · 12</span></p>
+          </div>
+          <div><h4>space</h4><div class="sp"><div><i style="--w:4px"></i>4</div><div><i style="--w:8px"></i>8</div><div><i style="--w:12px"></i>12</div><div><i style="--w:16px"></i>16</div><div><i style="--w:24px"></i>24</div><div><i style="--w:32px"></i>32</div></div></div>
+          <div><h4>radius</h4><div class="rad"><div><i style="border-radius:4px"></i>4</div><div><i style="border-radius:6px"></i>6</div><div><i style="border-radius:12px"></i>12</div><div><i style="border-radius:99px"></i>full</div></div></div>
+        </div>
+
+        <div class="plane components surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Components · built from tokens</span>
+          <div><h4>tabs</h4><div class="c-tabs"><span>All<i></i></span><span>Invites<i></i></span><span>Messages<i></i></span><span>History</span></div></div>
+          <div><h4>button · unread / read</h4><div class="crow"><span class="c-btn">Review invite</span><span class="c-btn ghost">Review invite</span></div></div>
+          <div><h4>status</h4><div class="crow"><span class="badge" style="background:#dcfce7;color:#15803d">Actioned</span><span class="badge" style="background:#ffedd5;color:#c2410c">Dismissed</span><span class="badge" style="background:#f3f4f6;color:#6b7280">Expired</span></div></div>
+          <div><h4>row · unread / read</h4><div class="collage">
+            <img src="/img/row-invite.png" alt="" />
+            <img src="/img/row-message.png" alt="" />
+          </div></div>
+        </div>
+
+        <div class="plane design surface-design" aria-hidden="true">
+          <span class="plane__tag chip chip--design">Figma · Panel / All</span>
+          <img src="/img/panel-all.png" alt="" />
+        </div>
+
+        <div class="plane build">
+          <span class="plane__tag chip chip--build" aria-hidden="true">Build · prototype made with AI, live Oct 2026</span>
+          <div data-live-panel></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint step-label">It works. Try the tabs, the buttons and the ×.</p>
+  </div>
+</section>
+
+<section class="insitu" aria-labelledby="insitu-title">
+  <div class="states__head">
+    <h2 id="insitu-title">In the product.</h2>
+    <p>The bell sits in the left navigation and the panel opens over whatever page you’re on, so dealing with a notification never takes you away from the work.</p>
+  </div>
+  <figure class="insitu__frame">
+    <div class="insitu__bar"><i></i><i></i><i></i><span>Kato · Agents Society dashboard</span><span class="chip chip--product">Live in Kato</span></div>
+    <img src="/img/insitu/notifications.webp" alt="The Kato dashboard with the notification panel open from the bell in the left navigation" loading="lazy" />
+  </figure>
+</section>
+
+<section class="states" aria-labelledby="states-title">
+  <div class="states__head">
+    <h2 id="states-title">Every state, designed.</h2>
+    <p>From the design file. The panel separates read from actioned, so a notification only clears when it’s really been dealt with, and nothing disappears without a trace.</p>
+  </div>
+  <div class="strip" id="strip">
+    <figure><div class="sheet surface-design"><span class="chip chip--design">All, unread</span><img src="/img/panel-all.png" alt="All tab: an unread invite, message and stale disposal, each with a solid action" loading="lazy" /></div><figcaption><b>Unread</b><span>A solid action, and a dot on the tab instead of a count.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Invites, read</span><img src="/img/panel-invites.png" alt="Invites tab: one unread invite and one read invite, greyed with an outline button" loading="lazy" /></div><figcaption><b>Read</b><span>Seen but not dealt with: it greys out and the action steps back.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">Messages</span><img src="/img/panel-messages.png" alt="Messages tab with an unread and a read message" loading="lazy" /></div><figcaption><b>By type</b><span>Each type has its own tab, and its own rule for when it clears.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">History</span><img src="/img/panel-history.png" alt="History tab listing notifications marked Actioned, Dismissed and Expired" loading="lazy" /></div><figcaption><b>History</b><span>Everything lands here as Actioned, Dismissed or Expired.</span></figcaption></figure>
+    <figure><div class="sheet surface-design"><span class="chip chip--design">All caught up</span><img src="/img/panel-all-caught-up.png" alt="Empty state: a bell with You're all caught up" loading="lazy" /></div><figcaption><b>Caught up</b><span>The empty state is the goal, so it gets designed too.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="outcome" aria-labelledby="out-title">
+  <h2 id="out-title">What changed.</h2>
+  <div class="facts-row">
+    <div><b>51% → 34%</b><span>of live disposals left unconfirmed for 30+ days, launch day to 2 December</span></div>
+    <div><b>~4,300</b><span>more disposals confirmed as current since launch</span></div>
+    <div><b>9,652</b><span>notifications sent to 3,283 people in 706 organisations</span></div>
+    <div><b>541 to 431</b><span>notifications actioned against dismissed: people act more than they clear</span></div>
+    <div><b>5,889</b><span>stale listings confirmed after a warning</span></div>
+    <div><b>61,601</b><span>listings given a stale warning since launch, across 733 organisations</span></div>
+  </div>
+</section>
+
+<section class="learned" aria-labelledby="learned-title">
+  <h2 id="learned-title">What I learned.</h2>
+  <ol>
+    <li>A tight MVP that works end to end beats a broad one that doesn’t ship.</li>
+    <li>Testing placement in the real product settled the debate faster than mockups.</li>
+    <li>Separating read from actioned keeps the panel honest about what still needs doing.</li>
+    <li>Bigger isn’t better for alerts. When a grouped stale alert is actioned, 39% of its listings get confirmed; when it’s dismissed, only 12% do, and the dismissed ones are the bigger groups. Smaller groups are the next thing to test.</li>
+  </ol>
+</section>
+
+<a class="next" href="/work/society-billing/"><span>Next case</span><b>Society Billing</b></a>
+
+<script is:inline src="/js/panel.js"></script>
+<script is:inline src="/js/stack.js"></script>
+</Base>

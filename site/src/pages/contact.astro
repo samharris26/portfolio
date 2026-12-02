@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Contact" description="Get in touch with Sam Harris about a product design role, a project or a question." section="contact" css={['contact.css']} hideFooterCta>
+<div class="contact-grid">
+  <section>
+    <h1 class="page-title">Say hello.</h1>
+    <p class="lede page-lede">I’m a product designer at Kato and looking for my next product role. A role, a project or a question about something on here: I’m happy to talk.</p>
+    <span class="status chip chip--build">Open to new roles</span>
+    <ul class="ways">
+      <li><span class="k">Quickest</span><a href="mailto:samharris26@gmail.com">samharris26@gmail.com</a><span class="arrow" aria-hidden="true">→</span></li>
+      <li><span class="k">Connect</span><a href="https://www.linkedin.com/in/sam-harris-33016090/" target="_blank" rel="noopener">LinkedIn</a><span class="arrow" aria-hidden="true">↗</span></li>
+      <li><span class="k">One page</span><a href="/sam-harris-cv.pdf" target="_blank" rel="noopener" data-umami-event="CV download">CV (PDF)</a><span class="arrow" aria-hidden="true">↓</span></li>
+    </ul>
+  </section>
+
+  <section class="card surface-design" id="card" aria-labelledby="form-title">
+    <div class="card__chips"><span class="chip chip--design">Figma · Contact / Form</span><span class="chip chip--build">Build · goes straight to my inbox</span></div>
+    <form id="form" action="https://formspree.io/f/mdarjnvj" method="POST" novalidate>
+      <h2 id="form-title">Send a message</h2>
+      <p class="hint">Start typing and this frame turns into the real thing.</p>
+      <div class="field"><span class="note" aria-hidden="true">Input / Required</span><span class="redline" aria-hidden="true"></span><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+      <div class="field"><span class="note" aria-hidden="true">Input / Email · validated</span><span class="redline" aria-hidden="true"></span><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+      <div class="field"><span class="note" aria-hidden="true">Textarea / 4 rows</span><span class="redline" aria-hidden="true"></span><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
+      <button class="send" type="submit">Send message</button>
+    </form>
+    <div class="sent" role="status"><b>Sent. Thanks.</b><p>I’ll reply by email.</p></div>
+    <p class="err" id="err" role="alert" hidden>Something went wrong. Try again, or email me directly.</p>
+  </section>
+</div>
+
+
+<script is:inline>
+  const card = document.getElementById('card'), form = document.getElementById('form');
+  const goLive = () => { card.classList.remove('surface-design'); card.classList.add('surface-build', 'is-live'); };
+  form.addEventListener('focusin', goLive, { once: true });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); if (!form.reportValidity()) return;
+    const btn = form.querySelector('.send'), err = document.getElementById('err'); err.hidden = true; btn.disabled = true; btn.textContent = 'Sending';
+    try { const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }); if (!r.ok) throw 0;
+      window.umami && window.umami.track('Contact form sent'); card.classList.add('is-sent'); }
+    catch { err.hidden = false; btn.disabled = false; btn.textContent = 'Send message'; }
+  });
+</script>
+</Base>

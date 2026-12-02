@@ -1,0 +1,79 @@
+---
+// Shared page shell: meta, the system stylesheet, header with the current page marked, footer.
+interface Props {
+  title?: string;
+  description: string;
+  section?: 'home' | 'work' | 'about' | 'contact';
+  css?: string[]; // extra stylesheets from /public/css, loaded before system.css
+  bodyClass?: string;
+  hideFooterCta?: boolean;
+}
+const { title, description, section, css = [], bodyClass = '', hideFooterCta = false } = Astro.props;
+const fullTitle = title ? `${title} | Sam Harris` : 'Sam Harris | Product designer who builds';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL('/og.png', Astro.site).href;
+const nav = [
+  { href: '/work/', label: 'Work', key: 'work' },
+  { href: '/about/', label: 'About', key: 'about' },
+  { href: '/contact/', label: 'Contact', key: 'contact' },
+];
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Sam Harris', jobTitle: 'Product designer',
+  url: 'https://samharris.xyz', sameAs: ['https://www.linkedin.com/in/sam-harris-33016090/'],
+};
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/css/site.css" />
+  {css.map((c) => <link rel="stylesheet" href={`/css/${c}`} />)}
+  <link rel="stylesheet" href="/css/system.css" />
+  <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="0891afe6-2e23-45d9-9063-3f690d88c13b" data-domains="samharris.xyz"></script>
+</head>
+<body class={bodyClass}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="top__name" href="/" aria-current={section === 'home' ? 'page' : undefined}>Sam Harris</a>
+    <nav aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={section === n.key ? 'page' : undefined}>{n.label}</a>)}
+      <a class="top__cv" href="/sam-harris-cv.pdf" target="_blank" rel="noopener" data-umami-event="CV download">CV<span class="sr">, PDF, opens in a new tab</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <slot />
+  </main>
+  <footer class="foot">
+    {!hideFooterCta && (
+      <div class="foot__cta">
+        <p class="foot__q">Let’s move the numbers.</p>
+        <div class="foot__links">
+          <a class="btn btn--build" href="mailto:samharris26@gmail.com" data-umami-event="Email click">samharris26@gmail.com</a>
+          <a class="btn btn--line" href="/contact/">Say hello</a>
+        </div>
+      </div>
+    )}
+    <div class="foot__base">
+      <span>© {new Date().getFullYear()} Sam Harris</span>
+      <span class="foot__nav"><a href="/work/">Work</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://www.linkedin.com/in/sam-harris-33016090/" target="_blank" rel="noopener">LinkedIn</a><a href="/sam-harris-cv.pdf" target="_blank" rel="noopener" data-umami-event="CV download">CV</a></span>
+    </div>
+  </footer>
+</body>
+</html>

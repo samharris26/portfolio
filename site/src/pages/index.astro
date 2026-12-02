@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Roles from '../components/Roles.astro';
+import { work, href } from '../data/work';
+
+const lead = work.find((w) => w.slug === 'notifications')!;
+const selected = ['society-billing', 'intelligence', 'atlas', 'noa'].map((s) => work.find((w) => w.slug === s)!);
+const earlier = work.filter((w) => w.group === 'Earlier');
+
+const code = `<span class="c">// NotificationRow.tsx, built with Claude on the design system</span>
+<span class="k">export function</span> <span class="t">NotificationRow</span>({ n }) {
+  <span class="k">const</span> { markActioned, dismiss } = <span class="t">useNotifications</span>();
+  <span class="k">return</span> (
+    &lt;<span class="t">Row</span> tone={n.actioned ? <span class="s">'success'</span> : <span class="s">'default'</span>}&gt;
+      &lt;<span class="t">Icon</span> name={iconFor(n.type)} /&gt;
+      &lt;<span class="t">Row.Body</span>&gt;
+        &lt;<span class="t">Text</span> weight=<span class="s">"semibold"</span>&gt;{n.title}&lt;/<span class="t">Text</span>&gt;
+        &lt;<span class="t">Text</span> tone=<span class="s">"muted"</span>&gt;{n.body}&lt;/<span class="t">Text</span>&gt;
+        &lt;<span class="t">Button</span> size=<span class="s">"sm"</span> onClick={() =&gt;
+          markActioned(n.id)}&gt;{n.cta}&lt;/<span class="t">Button</span>&gt;
+      &lt;/<span class="t">Row.Body</span>&gt;
+      {n.dismissible &amp;&amp; &lt;<span class="t">IconButton</span>
+        icon=<span class="s">"x"</span> onClick={() =&gt; dismiss(n.id)} /&gt;}
+    &lt;/<span class="t">Row</span>&gt;
+  );
+}`;
+---
+<Base description="Sam Harris is a product designer who designs on the design system and builds the working version with AI. 13 years, most recently at Kato." section="home" css={['panel.css', 'home.css']}>
+  <section class="h-hero">
+    <div class="chips"><span class="chip chip--build">Open to new roles</span><span class="chip chip--design">Product designer · 13 years</span></div>
+    <h1>From the Figma file <span>to the working product.</span></h1>
+    <div class="h-hero__side">
+      <p class="page-lede">Product designer, 13 years. At Kato I design on the design system, build the working version with AI and run the product side. Lately: ~700 organisations renewing themselves, and stale listings down by a third.</p>
+      <div class="btns"><a class="btn btn--build" href="#work">See the work</a><a class="btn btn--line" href="/sam-harris-cv.pdf" target="_blank" rel="noopener" data-umami-event="CV download">Download CV</a></div>
+    </div>
+  </section>
+
+  <section class="seam-wrap" aria-labelledby="seam-title">
+    <div class="seam-head">
+      <h2 id="seam-title" class="sr">No handoff gap</h2>
+      <p><b>No handoff gap.</b> Left of the line is my Figma frame for Kato’s notification panel. Right is the working version I built with AI on the design system. Drag the line: they match.</p>
+    </div>
+    <div class="split" id="split">
+      <div class="side side--code surface-build">
+        <span class="chip chip--build">Build · live since Oct 2026</span>
+        <pre class="code" aria-hidden="true" set:html={code} />
+        <div class="holder"><div data-live-panel></div></div>
+      </div>
+      <div class="side side--design surface-design" aria-hidden="true">
+        <span class="chip chip--design">Figma · Panel / All</span>
+        <div class="holder">
+          <img src="/img/panel-all.png" alt="" />
+          <span class="outline" style="left:0;top:93px;width:480px;height:179px"></span>
+          <span class="outline" style="left:47px;top:223px;width:114px;height:32px"></span>
+          <span class="outline" style="left:0;top:272px;width:480px;height:158px"></span>
+          <span class="outline" style="left:0;top:430px;width:480px;height:199px"></span>
+        </div>
+      </div>
+      <div class="seam" aria-hidden="true"></div>
+      <button class="handle" id="handle" role="slider" aria-label="Move the line between design and build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">Figma ⟷ Build</button>
+    </div>
+    <div class="seam-foot"><span><b>The build side works.</b> Try the tabs, the buttons and the ×.</span><a href="/work/notifications/">Kato · Notifications: how it was made →</a></div>
+  </section>
+
+  <section class="sel" id="work" aria-labelledby="work-title">
+    <div class="sec-head">
+      <h2 id="work-title">Selected work.</h2>
+      <p>Each case shows the system, the design and the working version, then every state. The chips say which parts I did: design, build, product.</p>
+    </div>
+    <div class="cards cards--3">
+      {[lead, ...selected].map((w) => (
+        <a class="card" href={href(w.slug)}>
+          <div class="card__img surface-design"><img src={w.cover} alt={w.coverAlt} loading="lazy" /></div>
+          <div class="card__meta"><span class="card__client">{w.client} · {w.status}</span><Roles roles={w.roles} small /></div>
+          <h3>{w.title}</h3>
+          <p>{w.line}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="earlier" aria-labelledby="earlier-title">
+    <div class="sec-head">
+      <h2 id="earlier-title">Earlier work.</h2>
+      <p>Booking tools at VenueScanner and recruiting tools at Hinterview, as sole designer.</p>
+    </div>
+    <ul class="rows">
+      {earlier.map((w) => (
+        <li><a class="row" href={href(w.slug)}><span class="row__client">{w.client}</span><span class="row__title">{w.title}</span><span class="row__line">{w.line}</span><span class="row__go">→</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="about-strip" aria-labelledby="about-title">
+    <figure class="surface-design">
+      <span class="chip chip--design">Figma · About / Portrait</span>
+      <div style="position:relative;margin-top:18px">
+        <img src="/img/sam.jpg" alt="Sam on a dugout bench with his daughter Phoebe, both laughing" loading="lazy" />
+        <span class="box" style="left:20%;top:30%;width:27%;height:60%"></span>
+        <span class="anno-tag" style="left:20%;top:30%;translate:0 -100%">Toughest stakeholder</span>
+      </div>
+    </figure>
+    <div>
+      <h2 id="about-title">Three jobs, one person.</h2>
+      <p>I’m a designer at heart. Building with AI is daily. Product is the newest part, and the one I’m building up now. Kato calls the hybrid a Product Builder.</p>
+      <Roles roles={['design', 'build', 'product']} />
+      <div><a class="btn btn--line" href="/about/">More about me</a></div>
+    </div>
+  </section>
+
+  <script is:inline src="/js/panel.js"></script>
+  <script is:inline>
+    (function () {
+      const split = document.getElementById('split'), handle = document.getElementById('handle');
+      let x = 100, dragging = false, touched = false;
+      const set = (v) => { x = Math.min(100, Math.max(0, v)); split.style.setProperty('--x', x + '%'); handle.setAttribute('aria-valuenow', Math.round(x)); };
+      const fromEvent = (e) => ((e.clientX - split.getBoundingClientRect().left) / split.offsetWidth) * 100;
+      handle.addEventListener('pointerdown', (e) => { e.preventDefault(); dragging = touched = true; });
+      addEventListener('pointermove', (e) => dragging && set(fromEvent(e)));
+      addEventListener('pointerup', () => (dragging = false));
+      addEventListener('pointercancel', () => (dragging = false));
+      handle.addEventListener('keydown', (e) => { touched = true; if (e.key === 'ArrowLeft') set(x - 4); if (e.key === 'ArrowRight') set(x + 4); });
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return set(50);
+      // The line sweeps in once the seam is on screen.
+      new IntersectionObserver((es, o) => es.forEach((en) => {
+        if (!en.isIntersecting) return; o.disconnect();
+        const t0 = performance.now(), from = 100, to = 50, dur = 1600, ease = (t) => 1 - Math.pow(1 - t, 4);
+        (function tick(now) { const t = Math.min(1, (now - t0 - 300) / dur); if (touched) return; if (t > 0) set(from + (to - from) * ease(t)); if (t < 1) requestAnimationFrame(tick); })(t0);
+      }), { threshold: 0.4 }).observe(split);
+    })();
+  </script>
+</Base>

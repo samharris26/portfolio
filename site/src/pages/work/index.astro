@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Roles from '../../components/Roles.astro';
+import { work, href } from '../../data/work';
+
+const groups = [
+  { key: 'Kato', title: 'Kato', note: 'Product designer, then PM and builder too. Design system, AI-built prototypes, live product.' },
+  { key: 'Personal', title: 'In my own time', note: 'Designed, built and shipped by me.' },
+  { key: 'Earlier', title: 'Earlier', note: 'Sole designer at VenueScanner and Hinterview.' },
+] as const;
+---
+<Base title="Work" description="Selected work by Sam Harris: Kato notifications, society billing, Intelligence and Atlas, Noa, and earlier work at VenueScanner and Hinterview." section="work" css={['home.css', 'work.css']}>
+  <section class="w-head">
+    <h1 class="page-title">Work.</h1>
+    <p class="page-lede">Nine projects. Design throughout; build and product where the chips say so.</p>
+  </section>
+  {groups.map((g) => {
+    const items = work.filter((w) => w.group === g.key);
+    return (
+      <section class="w-group" aria-labelledby={`g-${g.key}`}>
+        <div class="sec-head"><h2 id={`g-${g.key}`}>{g.title}</h2><p>{g.note}</p></div>
+        {g.key === 'Earlier' ? (
+          <ul class="rows">
+            {items.map((w) => <li><a class="row" href={href(w.slug)}><span class="row__client">{w.client}</span><span class="row__title">{w.title}</span><span class="row__line">{w.line}</span><span class="row__go">→</span></a></li>)}
+          </ul>
+        ) : (
+          <div class="cards cards--3">
+            {items.map((w) => (
+              <a class="card" href={href(w.slug)}>
+                <div class="card__img surface-design"><img src={w.cover} alt={w.coverAlt} loading="lazy" /></div>
+                <div class="card__meta"><span class="card__client">{w.client} · {w.status}</span><Roles roles={w.roles} small /></div>
+                <h3>{w.title}</h3>
+                <p>{w.line}</p>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  })}
+</Base>

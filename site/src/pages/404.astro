@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page doesn’t exist on samharris.xyz. Head back to the work." hideFooterCta>
+  <section class="nf">
+    <div>
+      <p class="step-label">404</p>
+      <h1>This one never left Figma.</h1>
+      <p class="nf__lede">There’s nothing built at this address. The work is all here, though.</p>
+      <div class="nf__btns"><a class="btn btn--build" href="/work/">See the work</a><a class="btn btn--line" href="/">Home</a></div>
+    </div>
+    <div class="nf__frame surface-design" aria-hidden="true">
+      <span class="chip chip--design">Figma · 404 / Default</span>
+      <div class="nf__empty"><span class="anno">Page / Not found</span><p>Frame is empty</p></div>
+      <span class="chip chip--build nf__build">Build · not started</span>
+    </div>
+  </section>
+  <style is:global>
+    .nf { min-height: 72vh; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; align-items: center; padding: 8vh 40px 12vh; }
+    .nf h1 { font-size: clamp(3rem, 1rem + 5vw, 7rem); line-height: 0.9; margin-top: 12px; }
+    .nf__lede { color: var(--muted); font-size: 19px; margin-top: 20px; max-width: 34ch; }
+    .nf__btns { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+    .nf__frame { border-radius: 18px; padding: 22px; box-shadow: 0 0 0 1px var(--line); display: grid; gap: 18px; }
+    .nf__empty { position: relative; margin-top: 18px; aspect-ratio: 4 / 3; border: 1.5px dashed var(--violet); border-radius: 6px; display: grid; place-items: center; color: var(--violet); font: 500 13px var(--f-mono); }
+    .nf__empty .anno { position: absolute; bottom: 100%; left: 0; margin-bottom: 6px; }
+    .nf__build { justify-self: end; opacity: .5; }
+    @media (max-width: 900px) { .nf { grid-template-columns: 1fr; padding-inline: 20px; } }
+  </style>
+</Base>

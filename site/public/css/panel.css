@@ -1,0 +1,78 @@
+/* The live notification panel: a rebuild of the shipped Kato component, sized to match
+   the 960px design export at 1x (480px). Dummy data only. */
+.np {
+  --np-ink: #111827; --np-body: #4b5563; --np-meta: #6b7280; --np-faint: #9ca3af;
+  --np-line: #e5e7eb; --np-navy: #1f1d47; --np-dot: #f43f5e; --np-warn: #d97706; --np-ok: #ecfdf3; --np-ok-ink: #067647;
+  width: 480px; background: #fff; color: var(--np-ink); border-radius: 12px; border: 1px solid #ececf0;
+  font: 400 13px/1.5 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; overflow: hidden; text-align: left;
+}
+.np * { box-sizing: border-box; margin: 0; }
+.np__title { font-size: 16px; font-weight: 600; padding: 17px 17px 0; letter-spacing: -0.005em; }
+.np__tabs { display: flex; gap: 20px; padding: 0 17px; margin-top: 18px; border-bottom: 1px solid var(--np-line); }
+.np__tab {
+  all: unset; cursor: pointer; position: relative; padding: 0 0 11px; font-size: 14px; color: var(--np-meta);
+  display: inline-flex; align-items: center; gap: 6px; transition: color .2s;
+}
+.np__tab:hover { color: var(--np-ink); }
+.np__tab[aria-selected="true"] { color: var(--np-ink); font-weight: 500; }
+.np__tab[aria-selected="true"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--np-ink); border-radius: 2px; }
+.np__tab:focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; border-radius: 3px; }
+.np__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--np-dot); transition: transform .25s, opacity .25s; }
+.np__dot[hidden] { display: inline-block; transform: scale(0); opacity: 0; width: 0; }
+.np__list { list-style: none; padding: 0; min-height: 120px; }
+.np__row {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) 20px; gap: 0 9px; padding: 16px 17px 16px 17px;
+  border-bottom: 1px solid var(--np-line); transition: background-color .35s, opacity .3s, transform .3s;
+}
+.np__row.is-out { opacity: 0; transform: translateX(24px); }
+.np__row.is-done { background: var(--np-ok); }
+.np__row.is-read .np__h, .np__row.is-read .np__p { color: var(--np-faint); }
+.np__icon { width: 16px; height: 16px; margin-top: 3px; color: var(--np-meta); }
+.np__row[data-type="disposal"] .np__icon { color: var(--np-warn); }
+.np__h { font-weight: 600; font-size: 13.5px; line-height: 1.45; }
+.np__p { color: var(--np-body); margin-top: 1px; }
+.np__meta { color: var(--np-meta); font-size: 12px; margin-top: 3px; }
+.np__time { color: var(--np-faint); font-size: 12px; margin-top: 1px; }
+.np__cta {
+  all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+  background: var(--np-navy); color: #fff; font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 6px;
+  transition: background-color .2s, transform .15s;
+}
+.np__cta:hover { background: #2e2a66; }
+.np__cta:active { transform: scale(.97); }
+.np__cta:focus-visible, .np__x:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+.np__row.is-done .np__cta { background: transparent; color: var(--np-ok-ink); padding-left: 0; cursor: default; }
+.np__x { all: unset; cursor: pointer; width: 20px; height: 20px; display: grid; place-items: center; color: var(--np-meta); border-radius: 4px; margin-top: 1px; }
+.np__x:hover { background: #f3f4f6; color: var(--np-ink); }
+.np__empty { padding: 44px 17px; text-align: center; color: var(--np-meta); }
+.np__empty b { display: block; color: var(--np-ink); font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.np__foot { padding: 14px 17px 16px; text-align: center; color: var(--np-faint); font-size: 12px; border-top: 1px solid var(--np-line); margin-top: 14px; }
+
+/* Tuned to the 960px Figma export at 1x */
+.np { font-size: 14px; line-height: 20px; }
+.np__title { padding-top: 17px; line-height: 20px; }
+.np__tabs { margin-top: 24px; }
+.np__tab { padding-bottom: 11px; line-height: 20px; }
+.np__row { grid-template-columns: 21px minmax(0, 1fr) 20px; padding: 17px 17px 16px; }
+.np__h, .np__p, .np__meta, .np__time { font-size: 14px; line-height: 20px; margin-top: 0; }
+.np__icon { margin-top: 2px; }
+.np__cta { margin-top: 11px; height: 32px; padding: 0 13px; font-size: 14px; }
+.np__foot { padding: 22px 17px 24px; font-size: 12.5px; }
+
+/* Real state model */
+.np__list { height: 550px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.np__row.is-read .np__h, .np__row.is-read .np__p { color: #9ca3af; }
+.np__row.is-read .np__meta, .np__row.is-read .np__time { color: #c4c8cf; }
+.np__row.is-read .np__icon { color: #c4c8cf; }
+.np__cta--ghost { background: #fff; color: var(--np-ink); box-shadow: inset 0 0 0 1px #d1d5db; }
+.np__cta--ghost:hover { background: #f9fafb; }
+.np__row--hist { grid-template-columns: 21px minmax(0, 1fr) auto; }
+.np__when { color: var(--np-faint); font-size: 12px; white-space: nowrap; }
+.np__badge { display: inline-block; margin-top: 8px; font-size: 11.5px; font-weight: 500; padding: 1px 7px; border-radius: 4px; }
+.np__badge--actioned { background: #dcfce7; color: #15803d; }
+.np__badge--dismissed { background: #ffedd5; color: #c2410c; }
+.np__badge--expired { background: #f3f4f6; color: #6b7280; }
+.np__empty { padding-top: 190px; display: grid; justify-items: center; gap: 4px; }
+.np__empty svg { color: var(--np-ink); margin-bottom: 6px; }
+.np__foot { margin-top: 0; }

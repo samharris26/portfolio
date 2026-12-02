@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About" description="About Sam Harris: product designer at Kato who designs, builds working prototypes with AI and runs the product side. 13 years in product design." section="about" css={['about.css']}>
+<section class="hero">
+  <div>
+    <h1 class="page-title">I design products. <span>Then I build them.</span></h1>
+    <p class="lede page-lede">Thirteen years making complex products simpler. Today I’m a product designer at Kato, where I also build the working prototypes with AI and run the product side.</p>
+  </div>
+
+  <div class="board surface-design">
+    <div class="board__bar" role="tablist" aria-label="Layers">
+      <span class="chip chip--design">Figma · About / Portrait</span>
+      <button class="lb" role="tab" data-l="design" aria-selected="true">Designer</button>
+      <button class="lb" role="tab" data-l="build" aria-selected="false">Builder</button>
+      <button class="lb" role="tab" data-l="product" aria-selected="false">Product</button>
+      <button class="lb" role="tab" data-l="phoebe" aria-selected="false">Phoebe</button>
+    </div>
+    <div class="frame">
+      <span class="frame__name anno">Sam / Default</span>
+      <img src="/img/sam.jpg" alt="Sam sitting on a dugout bench with his daughter Phoebe, both laughing" />
+      <span class="ghost" id="ghost-phoebe" style="left:20%;top:30%;width:27%;height:60%"></span>
+      <span class="ghost" id="ghost-sam" style="left:44%;top:14%;width:38%;height:84%"></span>
+      <button class="hit" data-l="phoebe" style="left:20%;top:30%;width:27%;height:60%" aria-label="Select Phoebe"></button>
+      <button class="hit" data-l="sam" style="left:44%;top:14%;width:38%;height:84%" aria-label="Select Sam, cycles through his roles"></button>
+      <div class="sel" id="sel"><i></i><i></i><i></i><i></i><b id="sel-name">Sam / Designer</b><span id="sel-size"></span></div>
+    </div>
+    <aside class="props" id="props" aria-live="polite">
+      <section class="swap"><span class="k">Layer</span><h3 id="p-title"></h3></section>
+      <section class="swap"><p id="p-text"></p></section>
+      <section class="swap" id="p-rows"></section>
+      <section class="swap"><span class="k">Material</span><span id="p-chip"></span></section>
+      <section class="swap"><span class="k">See it in</span><a href="/work/society-billing/" id="p-link"></a></section>
+    </aside>
+    <p class="tip">Click us, or pick a layer above.</p>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="story-title">
+  <div class="story__head">
+    <h2 id="story-title">How I got here.</h2>
+    <p>Thirteen years of roles, newest first, with training alongside. Design runs through all of it; build and product joined at Kato.</p>
+  </div>
+  <div class="exp">
+  <h3 class="tl__title">Experience</h3>
+  <ol class="log">
+    <li><span class="av">SH</span><div class="meta">Now · Kato<span class="chips"><span class="chip chip--design">Design</span><span class="chip chip--build">Build</span><span class="chip chip--product">Product</span></span></div>
+      <h3>Product designer, also PM</h3><p>I design on the design system, build working prototypes with Claude, and now shape what we build and why. Kato calls it a Product Builder.</p></li>
+    <li><span class="av">SH</span><div class="meta">Hinterview<span class="chips"><span class="chip chip--design">Design</span></span></div>
+      <h3>Sole designer, 0 to 1</h3><p>Insights for thousands of recruiters, and a Chrome extension that saved about 30 seconds a video.</p></li>
+    <li><span class="av">SH</span><div class="meta">VenueScanner<span class="chips"><span class="chip chip--design">Design</span></span></div>
+      <h3>Sole designer</h3><p>A host dashboard that replaced the old messaging platform, and a redesigned booking area.</p></li>
+    <li><span class="av">SH</span><div class="meta">Jones &amp; Palmer, MP Design, Outré Creative<span class="chips"><span class="chip chip--design">Design</span></span></div>
+      <h3>Studio years</h3><p>Seven years of client work: graphic design at Outré Creative, then UI/UX design at MP Design and Jones &amp; Palmer.</p></li>
+  </ol>
+  </div>
+  <aside class="edu" aria-labelledby="edu-title">
+    <h3 id="edu-title" class="tl__title">Training</h3>
+    <ol class="log log--edu">
+      <li><span class="av">M</span><div class="meta">Memorisely<span class="chips"><span class="chip chip--design">Product design</span></span></div>
+        <h3>Product design</h3><p>User-centred design from defining the problem to prototyping and delivery.</p></li>
+      <li><span class="av">S</span><div class="meta">Shillington<span class="chips"><span class="chip chip--design">Graphic design</span></span></div>
+        <h3>Graphic design</h3><p>Where it started: type, layout and visual communication.</p></li>
+    </ol>
+  </aside>
+</section>
+
+
+
+
+<script is:inline>
+  const SAM = [44, 14, 38, 84], PHOEBE = [20, 30, 27, 60];
+  const data = {
+    design: { box: SAM, name: 'Sam / Designer', title: 'Designer', text: 'The core. User-centred design, prototyping and design systems, from defining the problem to every last state, empty ones included.',
+      rows: [['Doing it for', '13 years'], ['Trained', 'Shillington, Memorisely'], ['Before Kato', 'VenueScanner, Hinterview']], chip: '<span class="chip chip--design">Design · the canvas</span>', link: 'Society Billing →' },
+    build: { box: SAM, name: 'Sam / Builder', title: 'Builder, with AI', text: 'Daily. I build working prototypes in code with Claude, on the design system, so engineering starts from something that runs.',
+      rows: [['Tools', 'Claude'], ['On', 'React, shadcn/ui, Laravel'], ['Also', 'Claude workflows for the team']], chip: '<span class="chip chip--build">Build · the working version</span>', link: 'Notifications →' },
+    product: { box: SAM, name: 'Sam / Product', title: 'Product lead', text: 'The newest part, and the one I’m building up now. Framing the problem, writing the spec and setting priorities before anything gets designed.',
+      rows: [['Title', 'Product Builder, Kato'], ['Owns', 'Scope, spec, rollout'], ['First project', 'Notifications']], chip: '<span class="chip chip--product">Product · the decision</span>', link: 'Notifications →' },
+    phoebe: { box: PHOEBE, name: 'Phoebe / Toughest stakeholder', title: 'Toughest stakeholder', text: 'Asks “why?” until the idea is simple enough. Has never once accepted “because”. Keeps me honest about what actually matters.',
+      rows: [['Reviews', 'Everything'], ['Approval rate', 'Low'], ['Feedback style', 'Direct']], chip: '<span class="chip chip--person">Personal · not for hire</span>', link: 'Noa, the planner for our house →' },
+  };
+  const $ = (id) => document.getElementById(id);
+  const sel = $('sel'), props = $('props'), img = document.querySelector('.frame img');
+  let current = '';
+  function pick(k) {
+    if (k === current) return;
+    current = k;
+    const d = data[k];
+    document.querySelectorAll('.lb').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.l === k)));
+    const [x, y, w, h] = d.box;
+    Object.assign(sel.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' });
+    $('sel-name').textContent = d.name;
+    $('sel-size').textContent = `${Math.round(img.offsetWidth * w / 100)} × ${Math.round(img.offsetHeight * h / 100)}`;
+    $('ghost-phoebe').style.opacity = k === 'phoebe' ? 0 : 1;
+    $('ghost-sam').style.opacity = k === 'phoebe' ? 1 : 0;
+    props.classList.add('is-swapping');
+    setTimeout(() => {
+      $('p-title').textContent = d.title; $('p-text').textContent = d.text;
+      $('p-rows').innerHTML = '<span class="k">Properties</span>' + d.rows.map((r) => `<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+      $('p-chip').innerHTML = d.chip; $('p-link').textContent = d.link;
+      props.classList.remove('is-swapping');
+    }, 160);
+  }
+  document.querySelectorAll('.lb').forEach((b) => b.addEventListener('click', () => pick(b.dataset.l)));
+  document.querySelector('.hit[data-l="phoebe"]').addEventListener('click', () => pick('phoebe'));
+  const roles = ['design', 'build', 'product'];
+  document.querySelector('.hit[data-l="sam"]').addEventListener('click', () => pick(roles[(roles.indexOf(current) + 1) % 3]));
+  pick('design');
+  addEventListener('resize', () => { const k = current; current = ''; pick(k); });
+</script>
+</Base>

@@ -1,0 +1,183 @@
+---
+// The CV people download: printed to /sam-harris-cv.pdf. (v1, the earlier layout, is /cv-print/.)
+// Not linked or indexed: it exists to make the PDF and the Figma frame from one source.
+const roles = [
+  {
+    title: 'Product Designer (Product Builder), Kato', dates: 'Jan 2025 to present', tags: ['design', 'build', 'product'],
+    bullets: [
+      '<b>Cut stale listings from 51% to 34%</b> by owning in-app notifications end to end: product management, design, the working build and release. ~4,300 more disposals confirmed as current since launch.',
+      '<b>98% of ~700 society renewals paid on time</b>, 90% by card automatically, only 7 chased and ~£1m through the platform. Led design for self-serve renewals and billing across ~1,500 organisations.',
+      '<b>Designing and building Kato Intelligence</b> (in development): how a building compares with the competition nearby, in a form agents can trust.',
+      '<b>Designed the Atlas homepage, search and filtering</b> for Kato’s new transaction data product, and ran user testing with agents across the whole product.',
+      '<b>Changed how the product team prototypes:</b> Claude workflows on our design system let anyone in product build on-brand prototypes.',
+    ],
+  },
+  {
+    title: 'Product Designer, VenueScanner', dates: 'Feb 2024 to Dec 2024', tags: ['design'], sub: 'Contract',
+    bullets: [
+      '<b>Lifted engagement 12%</b> with a 0 to 1 host dashboard, designed end to end.',
+      '<b>Cut zero-result searches by ~60%</b> with redesigned search and filtering; redesigned the booking area.',
+      'Partnered with engineering on Google sign-in, secure one-time links and the move to Elasticsearch.',
+    ],
+  },
+  {
+    title: 'Product Designer, Hinterview', dates: 'Aug 2022 to Jan 2024', tags: ['design'], sub: 'Sole designer',
+    bullets: [
+      '<b>Drove ~35% more adoption and ~20% fewer no-shows</b> through clearer flows and scheduling.',
+      '<b>Sped up development ~15%</b> with a new design system.',
+      'Designed and shipped a Chrome extension, dashboard, insights and a new recording flow.',
+    ],
+  },
+];
+const earlier = [
+  ['UI/UX Designer, Jones & Palmer', 'Feb 2020 to Aug 2022'],
+  ['UI/UX Designer, MP Design', 'Jan 2017 to Feb 2020'],
+  ['Graphic Designer, Outré Creative', 'Mar 2015 to Jan 2017'],
+];
+const label = { design: 'Design', build: 'Build', product: 'Product' } as const;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>Sam Harris, CV (v2)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+  <style>
+    @page { size: A4; margin: 0; }
+    :root { --ink: #17161a; --muted: #64636b; --line: #e4e3df; --canvas: #f6f6f4; --violet: #7c5cf5; --build: #141417; --live: #22c55e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #e9e9ec; }
+    body { font: 400 8.6px/1.4 Geist, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+    .page { width: 595px; height: 842px; margin: 24px auto; background: #fff; padding: 30px 36px 28px; display: flex; flex-direction: column; overflow: hidden; }
+    @media print { html { background: #fff; } .page { margin: 0; } }
+    .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    .nav { display: flex; justify-content: space-between; align-items: baseline; }
+    .nav b { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+    .nav span { font: 500 8px 'Geist Mono', monospace; color: var(--ink); }
+
+    .chips { display: flex; gap: 4px; flex-wrap: wrap; }
+    .chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font: 500 7.5px/1 'Geist Mono', monospace; padding: 3.5px 6px; border-radius: 99px; }
+    .chip::before { content: ''; width: 4.5px; height: 4.5px; flex: none; }
+    .chip--design { background: #fff; box-shadow: 0 0 0 0.75px var(--line); }
+    .chip--design::before { background: var(--violet); border-radius: 1px; }
+    .chip--build { background: var(--build); color: #fff; }
+    .chip--build::before { background: var(--live); border-radius: 50%; }
+    .chip--product { background: #fff; box-shadow: 0 0 0 1px var(--ink); }
+    .chip--product::before { background: var(--ink); transform: rotate(45deg); width: 3.6px; height: 3.6px; }
+
+    .hero { margin-top: 18px; }
+    h1 { font-size: 26px; line-height: 0.95; font-weight: 700; letter-spacing: -0.05em; margin-top: 10px; }
+    h1 span { display: block; color: var(--muted); }
+    .lede { font-size: 9.6px; line-height: 1.45; max-width: 62ch; margin-top: 12px; }
+
+    .body { display: grid; grid-template-columns: minmax(0, 1fr) 162px; gap: 24px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--ink); flex: 1; }
+    .label { font: 500 7.5px 'Geist Mono', monospace; color: var(--muted); margin-bottom: 9px; display: block; }
+
+    .role + .role { margin-top: 13px; }
+    .role__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .role__head b { font-size: 9.6px; font-weight: 600; letter-spacing: -0.01em; }
+    .dates { font: 500 7.5px 'Geist Mono', monospace; color: var(--muted); white-space: nowrap; }
+    .role__meta { display: flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--muted); }
+    .role__meta .chips { gap: 3px; }
+    .role__meta .chip { font-size: 6.8px; padding: 2.5px 5px; }
+    .role ul { margin-top: 8px; padding-left: 9px; }
+    .role li { margin-top: 1px; }
+    .role li b { font-weight: 600; }
+    .role li::marker { color: var(--muted); }
+
+    .earlier { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+    .earlier div { display: flex; justify-content: space-between; }
+    .earlier b { font-weight: 500; font-size: 9px; }
+    .earlier__note { color: var(--muted); margin-top: 3px; }
+
+    .side { display: flex; flex-direction: column; gap: 18px; }
+    .card { padding: 0; }
+    .card + .card { margin-top: 11px; }
+    .card ul { list-style: none; margin-top: 5px; padding-left: 2px; display: grid; gap: 1.5px; font-size: 8.2px; }
+    .card--design {}
+    .card--build {}
+    .card--product {}
+    .card .chip { font-size: 7.5px; }
+
+    .work a { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--line); }
+    .work a:last-child { border-bottom: 1px solid var(--line); }
+    .work b { font-weight: 500; }
+    .work span { font: 500 7.5px 'Geist Mono', monospace; color: var(--muted); }
+
+    .kv { display: grid; gap: 1.5px; }
+    .kv .label { margin-bottom: 6px; }
+    .kv div span { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="nav">
+      <b>Sam Harris</b>
+      <span><a href="https://samharris.xyz">samharris.xyz</a> · <a href="mailto:samharris26@gmail.com">samharris26@gmail.com</a> · 07791 040 662</span>
+    </div>
+
+    <section class="hero">
+      <div class="chips"><span class="chip chip--design">Product designer · 13 years</span></div>
+      <h1>From the Figma file <span>to the working product.</span></h1>
+      <p class="lede">Thirteen years making complex products simpler. At Kato I design within the design system, build the working version with AI and run the product side. Lately: ~£1m through Society billing, and stale listings down by a third.</p>
+    </section>
+
+    <div class="body">
+      <section>
+        <span class="label">Experience</span>
+        {roles.map((r) => (
+          <div class="role">
+            <div class="role__head"><b>{r.title}</b><span class="dates">{r.dates}</span></div>
+            <div class="role__meta">
+              <span class="chips">{r.tags.map((t) => <span class={`chip chip--${t}`}>{label[t as keyof typeof label]}</span>)}</span>
+              {r.sub && <span>{r.sub}</span>}
+            </div>
+            <ul>{r.bullets.map((b) => <li set:html={b} />)}</ul>
+          </div>
+        ))}
+        <div class="earlier">
+          {earlier.map(([t, d]) => <div><b>{t}</b><span class="dates">{d}</span></div>)}
+          <p class="earlier__note">Seven years of agency client work: graphic design first, then UI/UX design.</p>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section>
+          <span class="label">What I do</span>
+          <div class="card card--design"><span class="chip chip--design">Design · core</span>
+            <ul><li>End-to-end product design</li><li>High-fidelity prototyping</li><li>User research and testing</li><li>Design systems and tokens</li></ul></div>
+          <div class="card card--build"><span class="chip chip--build">Build · with AI</span>
+            <ul><li>Working prototypes in code</li><li>Claude workflows for the team</li></ul></div>
+          <div class="card card--product"><span class="chip chip--product">Product · hands-on</span>
+            <ul><li>Owned notifications as PM</li><li>Problem framing and specs</li><li>Priorities and rollout</li></ul></div>
+        </section>
+
+        <section class="work">
+          <span class="label">Selected work · samharris.xyz/work</span>
+          <a href="https://samharris.xyz/work/notifications/"><b>Notifications</b><span>51% → 34%</span></a>
+          <a href="https://samharris.xyz/work/society-billing/"><b>Society Billing</b><span>98% on time</span></a>
+          <a href="https://samharris.xyz/work/intelligence/"><b>Intelligence</b><span>In development</span></a>
+          <a href="https://samharris.xyz/work/atlas/"><b>Atlas</b><span>0 to 1</span></a>
+        </section>
+
+        <section class="kv">
+          <span class="label">Toolstack</span>
+          <div><span>Design</span> Figma, Framer, Webflow</div>
+          <div><span>Build</span> React, TypeScript</div>
+          <div><span>AI</span> Claude</div>
+          <div><span>Collab</span> Linear, Notion, GitHub, Jira</div>
+        </section>
+
+        <section class="kv">
+          <span class="label">Education</span>
+          <div>Memorisely <span>· Product design</span></div>
+          <div>Shillington <span>· Graphic design</span></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

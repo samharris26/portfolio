@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd site && npm ci",
+  "buildCommand": "cd site && npm run build",
+  "outputDirectory": "site/dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/work.html", "destination": "/work/", "permanent": true },
+    { "source": "/about.html", "destination": "/about/", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact/", "permanent": true },
+    { "source": "/case-study-notifications.html", "destination": "/work/notifications/", "permanent": true },
+    { "source": "/case-study-billing.html", "destination": "/work/society-billing/", "permanent": true },
+    { "source": "/case-study-atlas.html", "destination": "/work/atlas/", "permanent": true },
+    { "source": "/case-study-noa.html", "destination": "/work/noa/", "permanent": true },
+    { "source": "/case-study-venuescanner-booking.html", "destination": "/work/venuescanner-booking/", "permanent": true },
+    { "source": "/case-study-venuescanner-dashboard.html", "destination": "/work/venuescanner-dashboard/", "permanent": true },
+    { "source": "/case-study-hinterview-insights.html", "destination": "/work/hinterview-insights/", "permanent": true },
+    { "source": "/case-study-hinterview-extension.html", "destination": "/work/hinterview-extension/", "permanent": true },
+    { "source": "/case-study-design-system.html", "destination": "/work/", "permanent": true },
+    { "source": "/case-study-presentations.html", "destination": "/work/", "permanent": true },
+    { "source": "/img/og-2026-11.png", "destination": "/og.png", "permanent": false }
+  ]
+}

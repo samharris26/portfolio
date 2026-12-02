@@ -1,0 +1,73 @@
+/* One portfolio, two materials.
+   Page:    warm neutral ground, Geist for words, Geist Mono for labels.
+   Design:  the canvas. Off-white sheet, dot grid, violet annotations.
+   Build:   the working version. Near-black surface, mono, a green live dot.
+   Chips:   one label component for both ("Figma · …" / "Build · live"). */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --page: #ffffff;
+  --ink: #17161a;
+  --muted: #64636b;
+  --line: #e4e3df;
+  --canvas: #f6f6f4;
+  --canvas-dot: rgb(23 22 26 / 0.12);
+  --violet: #7c5cf5;
+  --build: #141417;
+  --build-2: #1c1c21;
+  --build-ink: #ecebe6;
+  --build-muted: #8d8c86;
+  --live: #22c55e;
+  --f-sans: Geist, system-ui, sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+html, body { background: var(--page) !important; color: var(--ink) !important; }
+body { font-family: var(--f-sans) !important; -webkit-font-smoothing: antialiased; }
+.mono, code, pre { font-family: var(--f-mono) !important; }
+h1, h2, .h { font-family: var(--f-sans) !important; font-variation-settings: normal !important; font-weight: 700 !important; letter-spacing: -0.05em !important; }
+
+/* Shared header */
+header { color: var(--ink) !important; font-family: var(--f-sans) !important; }
+header nav { color: var(--muted) !important; font-weight: 400 !important; }
+
+/* Surfaces */
+.surface-design {
+  background-color: var(--canvas) !important;
+  background-image: radial-gradient(circle, var(--canvas-dot) 1px, transparent 1.3px) !important;
+  background-size: 16px 16px !important;
+}
+.surface-build { background: var(--build) !important; color: var(--build-ink); }
+
+/* Chips */
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  font: 500 11.5px/1 var(--f-mono); padding: 6px 10px; border-radius: 99px;
+}
+.chip::before { content: ''; width: 7px; height: 7px; flex: none; }
+.chip--design { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.chip--design::before { background: var(--violet); border-radius: 2px; }
+.chip--build { background: var(--build); color: var(--build-ink); }
+.chip--build::before { background: var(--live); border-radius: 50%; box-shadow: 0 0 0 3px rgb(34 197 94 / .18); }
+
+/* Annotation (violet) used for frame names, outlines, redlines */
+.anno { font: 500 11px var(--f-mono); color: var(--violet); }
+
+/* Step labels and facts share one look */
+.step-label { font: 500 12px var(--f-mono) !important; color: var(--muted) !important; letter-spacing: 0; }
+.facts-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.facts-row > div { border-top: 1px solid var(--ink); padding-top: 12px; }
+.facts-row b { display: block; font: 700 30px/1.1 var(--f-sans); letter-spacing: -0.035em; }
+.facts-row span { color: var(--muted); font-size: 14px; }
+
+/* Product: the third material, an ink outline */
+.chip--product { background: var(--page); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+.chip--product::before { background: var(--ink); border-radius: 0; transform: rotate(45deg); width: 6px; height: 6px; }
+
+/* one page-title standard for Work, About and Contact; the home hero follows the same top line */
+.page-title { font-size: clamp(3.4rem, 1rem + 7vw, 9rem) !important; line-height: 0.88 !important; }
+.page-lede { font-size: 19px !important; line-height: 1.45 !important; color: var(--ink) !important; max-width: 42ch; margin-top: 26px !important; }
+@media (max-width: 900px) {
+  .hero, .story, .close, .contact-grid { padding-inline: 20px !important; }
+  .page-title { font-size: clamp(2.6rem, 1rem + 7vw, 3.4rem) !important; }
+}

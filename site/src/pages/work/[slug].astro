@@ -1,0 +1,96 @@
+---
+// The simpler case study: for projects without design-file exports (Atlas, Noa, VenueScanner, Hinterview).
+// Same system as the full cases, but only the surfaces that are true: design sheets, plus the build chip
+// where Sam built it himself (Noa).
+import Base from '../../layouts/Base.astro';
+import Roles from '../../components/Roles.astro';
+import { projects } from '../../data/content';
+import { work, simpleSlugs, img, href, nextAfter } from '../../data/work';
+
+export function getStaticPaths() {
+  return simpleSlugs.map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const p = projects.find((x) => x.slug === slug)!;
+const w = work.find((x) => x.slug === slug)!;
+const next = nextAfter(slug);
+const built = w.roles.includes('build');
+---
+<Base title={`${p.title}, ${p.client}`} description={p.description} section="work" css={['simple.css']}>
+  <section class="sc-intro">
+    <div class="sc-intro__chips">
+      <span class="chip chip--design">{p.client} · {p.title}</span>
+      <span class="chip chip--product">{p.status}</span>
+    </div>
+    <h1>{p.line}</h1>
+    <div class="sc-intro__lede">
+      {p.intro.map((t, i) => <p class={i === 0 ? 'lead' : ''}>{t}</p>)}
+    </div>
+    <dl class="sc-meta">
+      {p.details.map((d) => <div><dt>{d.label}</dt><dd>{d.value}</dd></div>)}
+      <div><dt>What I did</dt><dd><Roles roles={w.roles} small /></dd></div>
+    </dl>
+  </section>
+
+  <figure class="sc-hero surface-design">
+    <span class="chip chip--design">{built ? 'Design and build' : 'Design'} · {p.title}</span>
+    <img src={img(p.cover.src)} alt={p.cover.alt} />
+  </figure>
+
+  {(p.problems || p.result) && (
+    <section class="story" aria-labelledby="why-title">
+      <h2 id="why-title">{p.problemTitle ?? 'The problem'}</h2>
+      <div>
+        {p.problems && (
+          <ul class="sc-list">
+            {p.problems.map((x) => <li><b>{x.lead}</b> {x.rest}</li>)}
+          </ul>
+        )}
+        {p.result && <p class="sc-result">{p.result}</p>}
+      </div>
+    </section>
+  )}
+
+  {p.stats && (
+    <section class="sc-stats facts-row" aria-label="Results">
+      {p.stats.map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}
+    </section>
+  )}
+
+  {p.sections.map((s, i) => (
+    <section class:list={['sc-step', { 'sc-step--flip': i % 2 === 1, 'sc-step--solo': !s.shots }]} aria-labelledby={`s-${i}`}>
+      <div class="sc-step__text">
+        <p class="step-label">{s.label}</p>
+        <h2 id={`s-${i}`}>{s.heading}</h2>
+        <p>{s.text}</p>
+        {s.points && <ul class="sc-ticks">{s.points.map((pt) => <li>{pt}</li>)}</ul>}
+        {s.aside && <aside class="sc-aside"><b>{s.aside.title}</b>{s.aside.text}</aside>}
+      </div>
+      {s.shots && (
+        <div class:list={['sc-shots', { 'sc-shots--one': s.shots.length === 1 }]}>
+          {s.shots.map((sh) => (
+            <figure class:list={['sc-shot surface-design', { 'sc-shot--wide': sh.wide }]}>
+              <img src={img(sh.src)} alt={sh.alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
+  ))}
+
+  {p.outcome && (
+    <section class="sc-outcome" aria-labelledby="out-title">
+      <h2 id="out-title">What changed.</h2>
+      <ul>{p.outcome.map((o) => <li>{o}</li>)}</ul>
+    </section>
+  )}
+
+  {p.learned && (
+    <section class="learned" aria-labelledby="learned-title">
+      <h2 id="learned-title">What I learned.</h2>
+      <ol>{p.learned.map((l) => <li>{l}</li>)}</ol>
+    </section>
+  )}
+
+  <a class="next" href={href(next.slug)}><span>Next case</span><b>{next.title}</b></a>
+</Base>
