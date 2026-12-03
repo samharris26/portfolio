@@ -53,8 +53,8 @@
       fitSpread = fitFlat = Math.min(1.2, (scene.clientWidth * 0.78) / w, (innerHeight - 200) / h);
       return;
     }
-    // room for the layer chip above the plane where it shows (it's hidden on phones)
-    const sp = spread(), W = scene.clientWidth * 0.96, H = scene.clientHeight - (innerWidth > 700 ? 56 : 12);
+    // leave room for the layer chip that sits above each plane
+    const sp = spread(), W = scene.clientWidth * 0.96, H = scene.clientHeight - (innerWidth > 700 ? 56 : 36);
     fitFlat = Math.min(1, W / w, H / h);
     fitSpread = Math.min(fitFlat, W / (w + 3 * sp.x), H / (h + 3 * sp.y));
   }
