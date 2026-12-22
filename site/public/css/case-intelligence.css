@@ -1,10 +1,15 @@
 
-  :root { --sw: 680px; --sh: 480px; --cols: 5; --lilac: #8b46d3; --fit: #c3a0ea; --part: #e9dcf7; --cata: #d1d5db; }
-  .tokens { gap: 18px; }
-  .tokens .sw { grid-template-columns: repeat(6, 1fr); }
-  .motion-rows p { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; border-top: 1px solid #ebe8e2; padding: 7px 0; font: 400 13px Inter, sans-serif; color: #374151; }
-  .motion-rows span { font: 10px var(--f-mono); color: #8a867f; }
-  .demo-bar { height: 8px; border-radius: 99px; background: var(--lilac); transform-origin: left; animation: draw 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+  :root { --sw: 680px; --sh: 480px; --cols: 5; --lilac: #8b46d3; --fitted: #c3a0ea; --part: #e9dcf7; --cata: #d1d5db; }
+  .tk-mo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .tk-mo > div { display: flex; flex-direction: column; }
+  .tk-mo > div > div { height: 72px; border-radius: 8px; background: #faf9fb; box-shadow: inset 0 0 0 1px #f0eff2; display: grid; place-items: center; margin-bottom: 8px; overflow: hidden; }
+  .tk-mo strong { font-size: 20px; font-weight: 600; color: #1f1d47; }
+  .demo-bars { display: grid; gap: 5px; width: 70%; }
+  .demo-bars i { height: 7px; border-radius: 99px; background: var(--lilac); transform-origin: left; animation: draw 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+  .demo-bars i:nth-child(2) { width: 78%; background: var(--fitted); animation-delay: 45ms; }
+  .demo-bars i:nth-child(3) { width: 56%; background: var(--part); animation-delay: 90ms; }
+  .demo-glow { width: 100%; height: 100%; background: linear-gradient(120deg, #f5d0fe, #ddd6fe, #fbcfe8); }
+  .tk .tk-up { display: inline-flex; position: relative; left: auto; bottom: auto; translate: none; padding: 6px 12px; font-size: 12px; font-weight: 500; color: #fff; box-shadow: none; }
   @keyframes draw { 0% { scale: 0 1; } 45%, 100% { scale: 1 1; } }
   .components { gap: 12px; }
 
@@ -49,6 +54,6 @@
   @keyframes sheen { 0% { transform: translateX(-130%); } 55%, 100% { transform: translateX(130%); } }
   .replay { all: unset; cursor: pointer; font: 500 11px var(--f-mono); color: #7c3aed; }
   @media (prefers-reduced-motion: reduce) {
-    .wash i, .upgrade::after, .demo-bar { animation: none !important; }
+    .wash i, .upgrade::after, .demo-bars i { animation: none !important; }
     .bar { scale: 1 1 !important; transition: none !important; }
   }

@@ -1,5 +1,4 @@
 :root { --sw: 640px; --sh: 470px; --cols: 5; }
-.tokens .sw { grid-template-columns: repeat(6, 1fr); }
 .components { gap: 12px; }
 
 /* the working Atlas Find search, in Atlas's look */

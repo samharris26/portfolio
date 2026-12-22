@@ -35,7 +35,7 @@ import Base from '../../layouts/Base.astro';
 <section class="case" id="case">
   <div class="stage">
     <div class="copy">
-      <div class="on"><p class="step-label">1 of 4 · Tokens</p><h2>The same system, with money in it.</h2><p>Kato’s tokens, plus the states billing needs: renewed, pending, cancelled, overdue. Colour only where it means something.</p></div>
+      <div class="on"><p class="step-label">1 of 4 · Tokens</p><h2>The same system, with money in it.</h2><p>Kato’s tokens, plus the states billing needs: paid, unpaid, overdue, cancelled. Colour only where it means something.</p></div>
       <div><p class="step-label">2 of 4 · Components</p><h2>Then the parts.</h2><p>Society cards for every renewal state, a renewal-window banner and the licence toggles agents already know from People.</p></div>
       <div><p class="step-label">3 of 4 · Design</p><h2>Then the renewal.</h2><p>Three steps: seats, billing, confirmed. You can add seats, you can’t drop below what’s in use, and the total is always on screen.</p></div>
       <div><p class="step-label">4 of 4 · Build</p><h2>Then a version that works.</h2><p>I built the renewal as a working prototype with AI, so the seat rules and both payment paths could be tested before engineering picked it up.</p></div>
@@ -46,19 +46,9 @@ import Base from '../../layouts/Base.astro';
       <div class="stack" id="stack">
         <div class="plane tokens surface-design" aria-hidden="true">
           <span class="plane__tag chip chip--design">Tokens · billing states</span>
-          <div><h4>colour</h4><div class="sw">
-            <div style="background:#1f1d47"></div><div style="background:#f43f5e"></div><div style="background:#22c55e"></div><div style="background:#dcfce7"></div><div style="background:#dc2626"></div><div style="background:#fef2f2"></div><div style="background:#f59e0b"></div>
-          </div><div class="sw"><span>navy-900</span><span>rose-500</span><span>green-500</span><span>renewed</span><span>red-600</span><span>error-bg</span><span>unpaid</span></div></div>
-          <div class="ty"><h4>type</h4>
-            <p><span style="font:600 17px Inter;color:#111827">Renew Memberships</span><span>modal-title · 17/600</span></p>
-            <p><span style="font:600 16px Inter;color:#111827">£2,250 <small style="font-weight:400;color:#9ca3af">/year (excl. VAT)</small></span><span>total · 16/600</span></p>
-            <p><span style="font:400 13px Inter;color:#9ca3af">1 April 2027 – 31 March 2028</span><span>meta · 13</span></p>
-          </div>
-          <div><h4>rules</h4><div class="ty">
-            <p><span style="font:400 13px Inter;color:#4b5563">£150 per seat, per year</span><span>price</span></p>
-            <p><span style="font:400 13px Inter;color:#4b5563">Seats can’t go below assigned users</span><span>guard</span></p>
-            <p><span style="font:400 13px Inter;color:#4b5563">Payment or invoice on 1 April</span><span>date</span></p>
-          </div></div>
+          <section class="tk tk--colour"><h4>Colour</h4><div class="tk-sw"><div><i style="background:#1f1d47"></i><b>Buttons</b><span>navy-900</span></div><div><i style="background:#22c55e"></i><b>Success</b><span>green-500</span></div><div><i style="background:#dcfce7"></i><b>Paid</b><span>green-100</span></div><div><i style="background:#f59e0b"></i><b>Unpaid</b><span>amber-500</span></div><div><i style="background:#dc2626"></i><b>Error</b><span>red-600</span></div><div><i style="background:#fef2f2"></i><b>Error fill</b><span>red-50</span></div></div></section>
+          <section class="tk"><h4>Type</h4><div class="tk-rows"><p><b style="font-size:17px">Renew Memberships</b><span>17 semibold</span></p><p><b style="font-size:16px">£2,250 <small>/year (excl. VAT)</small></b><span>16 semibold</span></p><p><b style="font-size:13px;font-weight:400;color:#6b7280">1 April 2027 – 31 March 2028</b><span>13 regular</span></p></div></section>
+          <section class="tk"><h4>States</h4><div class="tk-pills"><span class="tk-pill" style="background:#ecfdf3;color:#067647">Renewed</span><span class="tk-pill" style="background:#dcfce7;color:#15803d">Paid</span><span class="tk-pill" style="background:#ffedd5;color:#c2410c">Unpaid</span><span class="tk-pill" style="background:#fee2e2;color:#b91c1c">Overdue</span><span class="tk-pill" style="background:#fef2f2;color:#b91c1c">Cancelled</span></div></section>
         </div>
 
         <div class="plane components surface-design" aria-hidden="true">

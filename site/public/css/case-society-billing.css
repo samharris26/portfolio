@@ -1,7 +1,5 @@
 
   :root { --sw: 640px; --sh: 560px; --cols: 5; }
-  .tokens { gap: 20px; }
-  .tokens .sw { grid-template-columns: repeat(7, 1fr); }
   .components { gap: 14px; }
 
   /* the working renewal, in Kato's look */
