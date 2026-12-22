@@ -4,7 +4,7 @@
   a { color: inherit; }
 
   .surface-product { box-shadow: inset 0 0 0 1.5px var(--ink); }
-  .chip--product { background: var(--page); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+  .chip--product { background: var(--page); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
   .chip--product::before { background: var(--ink); border-radius: 0; transform: rotate(45deg); width: 6px; height: 6px; }
   .chip--person { background: #fde7ef; color: #9d174d; }
   .chip--person::before { background: #ec4899; border-radius: 50%; }

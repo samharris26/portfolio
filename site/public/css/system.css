@@ -45,7 +45,7 @@ header nav { color: var(--muted) !important; font-weight: 400 !important; }
   font: 500 11.5px/1 var(--f-mono); padding: 6px 10px; border-radius: 99px;
 }
 .chip::before { content: ''; width: 7px; height: 7px; flex: none; }
-.chip--design { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.chip--design { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .chip--design::before { background: var(--violet); border-radius: 2px; }
 .chip--build { background: var(--build); color: var(--build-ink); }
 .chip--build::before { background: var(--live); border-radius: 50%; box-shadow: 0 0 0 3px rgb(34 197 94 / .18); }
@@ -61,7 +61,7 @@ header nav { color: var(--muted) !important; font-weight: 400 !important; }
 .facts-row span { color: var(--muted); font-size: 14px; }
 
 /* Product: the third material, an ink outline */
-.chip--product { background: var(--page); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+.chip--product { background: var(--page); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .chip--product::before { background: var(--ink); border-radius: 0; transform: rotate(45deg); width: 6px; height: 6px; }
 
 /* one page-title standard for Work, About and Contact; the home hero follows the same top line */

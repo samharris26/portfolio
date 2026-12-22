@@ -5,8 +5,8 @@ const roles = [
   {
     title: 'Product Designer and Product Manager, Kato', dates: 'Jan 2025 to present', tags: ['design', 'build', 'product'], sub: 'Product Builder',
     bullets: [
-      '<b>Cut stale listings from 51% to 34%</b> by owning in-app notifications end to end: product management, design, the working build and release. ~4,300 more disposals confirmed as current since launch.',
-      '<b>98% of ~700 society renewals paid on time</b>, 90% by card automatically, only 7 chased and ~£1m through the platform. Led design for self-serve renewals and billing across ~1,500 organisations.',
+      '<b>Cut stale listings from 51% to 26%</b> by owning in-app notifications end to end: product management, design, the working build and release. Listings unconfirmed for 60+ days fell from 36% to 20%.',
+      '<b>98% of ~700 society renewals paid on time</b>, 90% by card automatically, only&nbsp;7&nbsp;chased and ~£1m through the platform. Led design for self-serve renewals and billing across ~1,500 organisations.',
       '<b>Designing and building Kato Intelligence</b> (in development): how a building compares with the competition nearby, in a form agents can trust.',
       '<b>Designed the Atlas homepage, search and filtering</b> for Kato’s new transaction data product, and ran user testing with agents across the whole product.',
       '<b>Changed how the product team prototypes:</b> Claude workflows on our design system let anyone in product build on-brand prototypes.',
@@ -17,15 +17,15 @@ const roles = [
     bullets: [
       '<b>Lifted engagement 12%</b> with a 0 to 1 host dashboard, designed end to end.',
       '<b>Cut zero-result searches by ~60%</b> with redesigned search and filtering; redesigned the booking area.',
-      'Partnered with engineering on Google sign-in, secure one-time links and the move to Elasticsearch.',
+      'Partnered with engineering on Google sign-in, secure one-time links and&nbsp;the&nbsp;move&nbsp;to&nbsp;Elasticsearch.',
     ],
   },
   {
     title: 'Product Designer, Hinterview', dates: 'Aug 2022 to Jan 2024', tags: ['design'],
     bullets: [
-      '<b>Drove ~35% more adoption and ~20% fewer no-shows</b> through clearer flows and scheduling.',
+      '<b>Drove ~35% more adoption and ~20% fewer no-shows</b> through clearer&nbsp;flows&nbsp;and&nbsp;scheduling.',
       '<b>Sped up development ~15%</b> with a new design system.',
-      'Designed and shipped a Chrome extension, dashboard, insights and a new recording flow.',
+      'Designed and shipped a Chrome extension, dashboard, insights and&nbsp;a&nbsp;new&nbsp;recording&nbsp;flow.',
     ],
   },
 ];
@@ -51,6 +51,8 @@ const label = { design: 'Design', build: 'Build', product: 'Product' } as const;
     body { font: 400 8.6px/1.4 Geist, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
     .page { width: 595px; height: 842px; margin: 24px auto; background: #fff; padding: 30px 36px 28px; display: flex; flex-direction: column; overflow: hidden; }
     @media print { html { background: #fff; } .page { margin: 0; } }
+    /* no widows: no single word left on a last line */
+    p, li { text-wrap: pretty; }
     .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
     a { color: inherit; text-decoration: none; }
 
@@ -61,11 +63,11 @@ const label = { design: 'Design', build: 'Build', product: 'Product' } as const;
     .chips { display: flex; gap: 4px; flex-wrap: wrap; }
     .chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font: 500 7.5px/1 'Geist Mono', monospace; padding: 3.5px 6px; border-radius: 99px; }
     .chip::before { content: ''; width: 4.5px; height: 4.5px; flex: none; }
-    .chip--design { background: #fff; box-shadow: 0 0 0 0.75px var(--line); }
+    .chip--design { background: #fff; box-shadow: inset 0 0 0 0.75px var(--line); }
     .chip--design::before { background: var(--violet); border-radius: 1px; }
     .chip--build { background: var(--build); color: #fff; }
     .chip--build::before { background: var(--live); border-radius: 50%; }
-    .chip--product { background: #fff; box-shadow: 0 0 0 1px var(--ink); }
+    .chip--product { background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
     .chip--product::before { background: var(--ink); transform: rotate(45deg); width: 3.6px; height: 3.6px; }
 
     .hero { margin-top: 18px; }
@@ -122,7 +124,7 @@ const label = { design: 'Design', build: 'Build', product: 'Product' } as const;
     <section class="hero">
       <div class="chips"><span class="chip chip--design">Product designer · 13 years</span></div>
       <h1>From the Figma file <span>to the working product.</span></h1>
-      <p class="lede">I’m a product designer and product manager at Kato, a hybrid we call Product Builder. I take projects from the first idea to the live product, and ship front-end code built with AI. Lately: ~£1m through Society billing, and stale listings down by a third.</p>
+      <p class="lede">I’m a product designer and product manager at Kato, a hybrid we call Product Builder. I&nbsp;take projects from the first idea to the live product, and ship front-end code built with AI. Lately: ~£1m through Society billing, and stale listings nearly halved.</p>
     </section>
 
     <div class="body">
@@ -157,7 +159,7 @@ const label = { design: 'Design', build: 'Build', product: 'Product' } as const;
 
         <section class="work">
           <span class="label">Selected work · samharris.xyz/work</span>
-          <a href="https://samharris.xyz/work/notifications/"><b>Notifications</b><span>51% → 34%</span></a>
+          <a href="https://samharris.xyz/work/notifications/"><b>Notifications</b><span>51% → 26%</span></a>
           <a href="https://samharris.xyz/work/society-billing/"><b>Society Billing</b><span>98% on time</span></a>
           <a href="https://samharris.xyz/work/intelligence/"><b>Intelligence</b><span>In development</span></a>
           <a href="https://samharris.xyz/work/atlas/"><b>Atlas</b><span>0 to 1</span></a>

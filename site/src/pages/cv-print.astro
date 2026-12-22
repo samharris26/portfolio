@@ -6,7 +6,7 @@ const roles = [
     title: 'Product Designer and Product Manager, Kato', dates: 'Jan 2025 to present', tags: ['design', 'build', 'product'],
     sub: 'Design, build with AI, and product',
     bullets: [
-      'Owned in-app notifications end to end, from product management and design to the working build and release: one place for listing alerts, invites, messages and @mentions. Stale listings down from 51% to 34%.',
+      'Owned in-app notifications end to end, from product management and design to the working build and release: one place for listing alerts, invites, messages and @mentions. Stale listings down from 51% to 26%.',
       'Led design for Society renewals and billing across 1,500+ organisations: 98% of ~700 paid on time, only 7 needed chasing, ~£1m through the platform.',
       'Designing and building Kato Intelligence, in development: how a building compares with the competition nearby.',
       'Designed the homepage, search and filtering for Atlas, Kato’s new transaction data product, and ran user testing with agents across it.',
@@ -62,11 +62,11 @@ const label = { design: 'Design', build: 'Build', product: 'Product' } as const;
     .chips { display: flex; gap: 4px; flex-wrap: wrap; }
     .chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font: 500 6.6px/1 'Geist Mono', monospace; padding: 3.5px 6px; border-radius: 99px; }
     .chip::before { content: ''; width: 4.5px; height: 4.5px; flex: none; }
-    .chip--design { background: #fff; box-shadow: 0 0 0 0.75px var(--line); }
+    .chip--design { background: #fff; box-shadow: inset 0 0 0 0.75px var(--line); }
     .chip--design::before { background: var(--violet); border-radius: 1px; }
     .chip--build { background: var(--build); color: #fff; }
     .chip--build::before { background: var(--live); border-radius: 50%; }
-    .chip--product { background: #fff; box-shadow: 0 0 0 1px var(--ink); }
+    .chip--product { background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
     .chip--product::before { background: var(--ink); transform: rotate(45deg); width: 3.6px; height: 3.6px; }
 
     .hero { margin-top: 30px; }
